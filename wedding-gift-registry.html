@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>禮金登記</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .counter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .counter-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .counter-number {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2c3e50;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #adb5bd;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .amount-input {
+            position: relative;
+        }
+
+        .amount-input input {
+            padding-left: 40px;
+        }
+
+        .amount-input::before {
+            content: "NT$";
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .quick-amounts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-btn {
+            padding: 10px 8px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: white;
+            font-size: 13px;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-btn:hover,
+        .quick-btn:active {
+            border-color: #667eea;
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 14px 24px;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .recent-list {
+            margin-top: 24px;
+        }
+
+        .recent-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recent-title::before {
+            content: "";
+            display: block;
+            width: 4px;
+            height: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .recent-item {
+            background: #f8f9fa;
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .recent-item .info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .recent-item .number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .recent-item .name {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 15px;
+        }
+
+        .recent-item .amount {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .setup-notice {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .setup-notice code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💒 禮金登記</h1>
+            <p class="subtitle">敬民 & 紫淇 婚禮</p>
+        </div>
+
+        <div class="counter">
+            <div class="counter-label">目前登記筆數</div>
+            <div class="counter-number" id="totalCount">0</div>
+        </div>
+
+        <div class="form-card">
+            <form id="giftForm">
+                <div class="form-group">
+                    <label>姓名 <span class="required">*</span></label>
+                    <input type="text" id="name" placeholder="請輸入賓客姓名" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label>禮金 <span class="required">*</span></label>
+                    <div class="amount-input">
+                        <input type="number" id="amount" placeholder="請輸入金額" required inputmode="numeric">
+                    </div>
+                    <div class="quick-amounts">
+                        <button type="button" class="quick-btn" data-amount="1600">1,600</button>
+                        <button type="button" class="quick-btn" data-amount="2000">2,000</button>
+                        <button type="button" class="quick-btn" data-amount="2600">2,600</button>
+                        <button type="button" class="quick-btn" data-amount="3600">3,600</button>
+                        <button type="button" class="quick-btn" data-amount="6000">6,000</button>
+                        <button type="button" class="quick-btn" data-amount="6600">6,600</button>
+                        <button type="button" class="quick-btn" data-amount="10000">10,000</button>
+                        <button type="button" class="quick-btn" data-amount="12000">12,000</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>備註</label>
+                    <textarea id="note" placeholder="選填，如：新郎同事、新娘親戚等"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">✓ 確認登記</button>
+            </form>
+        </div>
+
+        <div class="recent-list" id="recentList">
+            <div class="recent-title">最近登記</div>
+            <!-- 動態內容 -->
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================
+        // ⚠️ 重要：請將下方網址替換為你的 Google Apps Script 網址
+        // ============================================
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby7dRefwLzAGeMJQWSBYyebAs0KvYb9Ce9B3Htg3lharUWnWkvi089RT6SqWlChrn4a/exec';
+        
+        // 本地儲存的登記記錄（用於顯示最近登記）
+        let recentRecords = JSON.parse(localStorage.getItem('weddingGiftRecords') || '[]');
+        let currentNumber = parseInt(localStorage.getItem('weddingGiftNumber') || '0');
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCounter();
+            renderRecentList();
+            
+            // 檢查是否已設定 Script URL
+            if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                document.getElementById('setupNotice').style.display = 'block';
+            } else {
+                document.getElementById('setupNotice').style.display = 'none';
+            }
+        });
+
+        // 快速金額按鈕
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('amount').value = btn.dataset.amount;
+                document.getElementById('amount').focus();
+            });
+        });
+
+        // 表單提交
+        document.getElementById('giftForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const name = document.getElementById('name').value.trim();
+            const amount = document.getElementById('amount').value;
+            const note = document.getElementById('note').value.trim();
+
+            if (!name || !amount) {
+                showToast('請填寫姓名和禮金金額', 'error');
+                return;
+            }
+
+            // 禁用按鈕
+            submitBtn.disabled = true;
+            submitBtn.textContent = '登記中...';
+
+            // 自動編號
+            currentNumber++;
+            const number = currentNumber;
+
+            try {
+                // 發送到 Google Sheets
+                if (SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            number: number,
+                            name: name,
+                            amount: parseInt(amount),
+                            note: note,
+                            timestamp: new Date().toLocaleString('zh-TW')
+                        })
+                    });
+                }
+
+                // 儲存到本地
+                const record = { number, name, amount: parseInt(amount), note };
+                recentRecords.unshift(record);
+                if (recentRecords.length > 10) recentRecords.pop();
+                
+                localStorage.setItem('weddingGiftRecords', JSON.stringify(recentRecords));
+                localStorage.setItem('weddingGiftNumber', currentNumber.toString());
+
+                // 更新介面
+                updateCounter();
+                renderRecentList();
+                
+                // 清空表單
+                document.getElementById('giftForm').reset();
+                document.getElementById('name').focus();
+
+                showToast(`✓ ${name} 已登記成功！`, 'success');
+
+            } catch (error) {
+                console.error('Error:', error);
+                showToast('登記失敗，請重試', 'error');
+                currentNumber--; // 回滾編號
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✓ 確認登記';
+            }
+        });
+
+        // 更新計數器
+        function updateCounter() {
+            document.getElementById('totalCount').textContent = currentNumber;
+        }
+
+        // 渲染最近登記列表
+        function renderRecentList() {
+            const container = document.getElementById('recentList');
+            if (recentRecords.length === 0) {
+                container.innerHTML = '<div class="recent-title">最近登記</div><p style="color: #adb5bd; text-align: center; padding: 20px;">尚無登記記錄</p>';
+                return;
+            }
+
+            let html = '<div class="recent-title">最近登記</div>';
+            recentRecords.slice(0, 5).forEach(record => {
+                html += `
+                    <div class="recent-item">
+                        <div class="info">
+                            <span class="number">${record.number}</span>
+                            <span class="name">${record.name}</span>
+                        </div>
+                        <span class="amount">$${record.amount.toLocaleString()}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // 顯示 Toast 訊息
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
