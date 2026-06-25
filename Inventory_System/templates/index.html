@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>實驗室盤點追蹤自動化系統 - BOM 管理</title>
+<style>
+    body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 16px; margin-top: 30px; }
+    textarea {
+        width: 100%;
+        height: 150px;
+        font-family: monospace;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+    button {
+        margin-top: 8px;
+        padding: 6px 16px;
+        cursor: pointer;
+    }
+    .monomer-group {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 16px;
+    }
+    .monomer-title {
+        font-weight: bold;
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 4px 8px;
+        text-align: left;
+        font-size: 13px;
+    }
+    th { background: #eee; }
+    .ratio-total {
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    .del-btn {
+        color: #c0392b;
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-size: 13px;
+        padding: 0;
+    }
+    #status { margin-top: 8px; font-size: 13px; color: #2a7a2a; }
+</style>
+</head>
+<body>
+
+<h1>實驗室盤點追蹤自動化系統 - BOM 管理（測試版）</h1>
+
+<h2>匯入 BOM (TSV：單體料號 / 原料料號 / 比例)</h2>
+<textarea id="tsvInput" placeholder="從 Excel 複製三欄資料貼上：單體料號&#9;原料料號&#9;比例"></textarea>
+<br>
+<button onclick="importBom()">匯入 BOM</button>
+<span id="status"></span>
+
+<h2>BOM 列表</h2>
+<div id="bomContainer">載入中...</div>
+
+<script>
+async function loadBom() {
+    const res = await fetch('/api/get_bom');
+    const rows = await res.json();
+    renderBom(rows);
+}
+
+function renderBom(rows) {
+    const container = document.getElementById('bomContainer');
+    container.innerHTML = '';
+
+    if (!rows.length) {
+        container.textContent = '目前沒有 BOM 資料。';
+        return;
+    }
+
+    const groups = {};
+    rows.forEach(row => {
+        const key = row.bom_id + '|' + row.monomer_no;
+        if (!groups[key]) {
+            groups[key] = {
+                bom_id: row.bom_id,
+                monomer_no: row.monomer_no,
+                monomer_name: row.monomer_name,
+                version: row.version,
+                lines: []
+            };
+        }
+        groups[key].lines.push(row);
+    });
+
+    Object.values(groups).forEach(group => {
+        const div = document.createElement('div');
+        div.className = 'monomer-group';
+
+        const title = document.createElement('div');
+        title.className = 'monomer-title';
+        title.textContent =
+            (group.monomer_name || '') + ' / ' + group.monomer_no +
+            '  (BOM ID: ' + group.bom_id + ', version: ' + group.version + ')';
+        div.appendChild(title);
+
+        const table = document.createElement('table');
+        const thead = document.createElement('tr');
+        thead.innerHTML = '<th>原料料號</th><th>原料名稱</th><th>比例</th><th>刪除</th>';
+        table.appendChild(thead);
+
+        let total = 0;
+        group.lines.forEach(line => {
+            total += Number(line.ratio) || 0;
+            const tr = document.createElement('tr');
+
+            const tdNo = document.createElement('td');
+            tdNo.textContent = line.raw_material_no;
+
+            const tdName = document.createElement('td');
+            tdName.textContent = line.raw_material_name || '';
+
+            const tdRatio = document.createElement('td');
+            tdRatio.textContent = line.ratio;
+
+            const tdDel = document.createElement('td');
+            const btn = document.createElement('button');
+            btn.className = 'del-btn';
+            btn.textContent = '刪除';
+            btn.onclick = () => deleteBomLine(line.bom_id, line.raw_material_no);
+            tdDel.appendChild(btn);
+
+            tr.appendChild(tdNo);
+            tr.appendChild(tdName);
+            tr.appendChild(tdRatio);
+            tr.appendChild(tdDel);
+            table.appendChild(tr);
+        });
+
+        div.appendChild(table);
+
+        const totalDiv = document.createElement('div');
+        totalDiv.className = 'ratio-total';
+        totalDiv.textContent = '比例加總: ' + total.toFixed(2);
+        div.appendChild(totalDiv);
+
+        container.appendChild(div);
+    });
+}
+
+async function importBom() {
+    const text = document.getElementById('tsvInput').value.trim();
+    const statusEl = document.getElementById('status');
+    if (!text) {
+        statusEl.textContent = '請先貼上資料';
+        return;
+    }
+
+    const lines = text.split('\n');
+    const payload = [];
+
+    lines.forEach(lineText => {
+        if (!lineText.trim()) return;
+        const cols = lineText.split('\t');
+        payload.push({
+            monomer_no: (cols[0] || '').trim(),
+            raw_material_no: (cols[1] || '').trim(),
+            ratio: (cols[2] || '').trim()
+        });
+    });
+
+    const res = await fetch('/api/import_bom', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+
+    if (result.status === 'ok') {
+        statusEl.textContent = '匯入成功';
+        document.getElementById('tsvInput').value = '';
+        loadBom();
+    } else {
+        statusEl.textContent = '匯入失敗: ' + (result.message || '');
+    }
+}
+
+async function deleteBomLine(bom_id, raw_material_no) {
+    const res = await fetch('/api/delete_bom', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bom_id, raw_material_no })
+    });
+    const result = await res.json();
+    if (result.status === 'ok') {
+        loadBom();
+    } else {
+        alert('刪除失敗: ' + (result.message || ''));
+    }
+}
+
+loadBom();
+</script>
+
+</body>
+</html>
