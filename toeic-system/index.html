@@ -167,6 +167,22 @@
     font-weight: 700;
     text-align: center;
   }
+  .progress-line { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .progress-bar-track {
+    flex: 1; height: 6px; border-radius: 999px; background: var(--panel-2); overflow: hidden;
+  }
+  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .progress-count { font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; }
+  .collapsible-card .card-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    cursor: pointer;
+  }
+  .collapsible-card .chevron { color: var(--text-dim); font-size: 0.8rem; transition: transform 0.15s; }
+  .collapsible-card.expanded .chevron { transform: rotate(90deg); }
+  .collapsible-card .card-body { margin-top: 0.7rem; cursor: default; }
+  .status-pill { font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 999px; }
+  .status-pill.done { background: rgba(52, 211, 153, 0.15); color: var(--good); }
+  .status-pill.pending { background: var(--panel-2); color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -213,6 +229,11 @@
   // across reloads on purpose: the due-first default should win again every
   // time the app is opened on a new day, not whatever tab was last open.
   var activeTab = "today";
+  // Vocab card expand/collapse state (word -> bool). Not persisted --
+  // cards always start collapsed on a fresh load, which is the point
+  // (see renderVocabCard). Explicitly set to false to auto-collapse a
+  // card once both of its Part 5 questions are answered.
+  var expandedCards = {};
   // Snapshot of today's due items, computed once per page load. Grading an
   // item mutates its next_review_date to the future, which would otherwise
   // make it vanish from a live-filtered list before the user sees the
@@ -534,12 +555,25 @@
 
     if (module === "module1") {
       var vitems = sliceForTime(todayContent.vocab_items || []);
+      var vKeys = [];
+      vitems.forEach(function (v) { (v.part5_questions || []).forEach(function (_, i) { vKeys.push("v:" + v.word + ":" + i); }); });
+      var pv = renderProgressLine(countDone(vKeys), vKeys.length);
+      if (pv) sec.appendChild(pv);
       vitems.forEach(function (v) { sec.appendChild(renderVocabCard(v)); });
     } else if (module === "module3") {
       var gitems = sliceForTime(todayContent.grammar_items || []);
+      var gKeys = gitems.map(function (_, i) { return "g:" + todayStr() + ":" + i; });
+      var pg = renderProgressLine(countDone(gKeys), gKeys.length);
+      if (pg) sec.appendChild(pg);
       gitems.forEach(function (g, i) { sec.appendChild(renderGrammarCard(g, i)); });
     } else if (module === "module2") {
-      sec.appendChild(renderReadingCard(todayContent.reading_passage));
+      var passage = todayContent.reading_passage;
+      if (passage) {
+        var rKeys = (passage.comprehension_questions || []).map(function (_, i) { return "r:" + todayStr() + ":" + i; });
+        var pr = renderProgressLine(countDone(rKeys), rKeys.length);
+        if (pr) sec.appendChild(pr);
+      }
+      sec.appendChild(renderReadingCard(passage));
     } else if (module === "module5") {
       sec.appendChild(renderWeeklySummary());
     }
@@ -555,41 +589,79 @@
     return { module1: "模組一：字根單字", module2: "模組二：窄式閱讀/聽力", module3: "模組三：文法解題", module5: "模組五：週複習" }[m] || m;
   }
 
+  // How many of the given quiz-answer keys have already been submitted.
+  // Used to drive both the "今日 X/Y" progress line and each vocab card's
+  // done/pending status pill.
+  function countDone(keys) {
+    var n = 0;
+    keys.forEach(function (k) { if (answerState[k] && answerState[k].submitted) n++; });
+    return n;
+  }
+  function renderProgressLine(done, total) {
+    if (!total) return null;
+    var pct = Math.round((done / total) * 100);
+    return el(
+      '<div class="progress-line" style="margin:0.4rem 0 0.9rem">' +
+      '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="progress-count">今日 ' + done + '/' + total + "</div></div>"
+    );
+  }
+
   function renderVocabCard(v) {
-    var card = el('<div class="card"></div>');
-    card.appendChild(el('<h3>' + esc(v.word) + "</h3>"));
-    card.appendChild(el('<div class="muted">' + esc(v.root_analysis) + "</div>"));
-    card.appendChild(el('<div style="margin-top:0.4rem">' + esc(v.core_meaning) + "</div>"));
-    var collocWrap = el('<div style="margin-top:0.3rem"></div>');
-    (v.collocations || []).forEach(function (c) { collocWrap.appendChild(el('<span class="tag-collocation">' + esc(c) + "</span>")); });
-    card.appendChild(collocWrap);
-    (v.example_sentences || []).forEach(function (s) { card.appendChild(el('<div class="example">' + esc(s) + "</div>")); });
-    var quizWrap = el('<div class="quiz"></div>');
-    (v.part5_questions || []).forEach(function (q, i) {
-      quizWrap.appendChild(renderQuizCard({
-        key: "v:" + v.word + ":" + i,
-        question: q.question,
-        options: q.options,
-        correctIndex: q.correct_index,
-        explanation: q.explanation,
-        inline: true,
-        onGraded: function (correct, selectedIdx) {
-          if (!correct) {
-            addMistake({
-              id: "v-" + v.word + "-" + i,
-              question: q.question,
-              options: q.options,
-              correct_index: q.correct_index,
-              wrong_answer: q.options[selectedIdx],
-              correct_answer: q.options[q.correct_index],
-              key_reasoning: q.explanation,
-              source: "module1",
-            }, todayStr());
-          }
-        },
-      }));
-    });
-    card.appendChild(quizWrap);
+    var qKeys = (v.part5_questions || []).map(function (_, i) { return "v:" + v.word + ":" + i; });
+    var done = countDone(qKeys);
+    var total = qKeys.length;
+    var isDone = total > 0 && done === total;
+    var isExpanded = !!expandedCards[v.word];
+
+    var card = el('<div class="card collapsible-card' + (isExpanded ? " expanded" : "") + '"></div>');
+    var header = el('<div class="card-header" data-action="toggle-vocab-card" data-word="' + esc(v.word) + '"></div>');
+    header.appendChild(el('<h3 style="margin:0">' + esc(v.word) + "</h3>"));
+    var right = el('<div style="display:flex;align-items:center;gap:0.4rem"></div>');
+    right.appendChild(el('<span class="status-pill ' + (isDone ? "done" : "pending") + '">' +
+      (isDone ? "✓ 已完成" : done + "/" + total) + "</span>"));
+    right.appendChild(el('<span class="chevron">▸</span>'));
+    header.appendChild(right);
+    card.appendChild(header);
+
+    if (isExpanded) {
+      var body = el('<div class="card-body"></div>');
+      body.appendChild(el('<div class="muted">' + esc(v.root_analysis) + "</div>"));
+      body.appendChild(el('<div style="margin-top:0.4rem">' + esc(v.core_meaning) + "</div>"));
+      var collocWrap = el('<div style="margin-top:0.3rem"></div>');
+      (v.collocations || []).forEach(function (c) { collocWrap.appendChild(el('<span class="tag-collocation">' + esc(c) + "</span>")); });
+      body.appendChild(collocWrap);
+      (v.example_sentences || []).forEach(function (s) { body.appendChild(el('<div class="example">' + esc(s) + "</div>")); });
+      var quizWrap = el('<div class="quiz"></div>');
+      (v.part5_questions || []).forEach(function (q, i) {
+        quizWrap.appendChild(renderQuizCard({
+          key: "v:" + v.word + ":" + i,
+          question: q.question,
+          options: q.options,
+          correctIndex: q.correct_index,
+          explanation: q.explanation,
+          inline: true,
+          onGraded: function (correct, selectedIdx) {
+            if (!correct) {
+              addMistake({
+                id: "v-" + v.word + "-" + i,
+                question: q.question,
+                options: q.options,
+                correct_index: q.correct_index,
+                wrong_answer: q.options[selectedIdx],
+                correct_answer: q.options[q.correct_index],
+                key_reasoning: q.explanation,
+                source: "module1",
+              }, todayStr());
+            }
+            // Auto-collapse once both questions for this word are answered.
+            if (countDone(qKeys) === total) expandedCards[v.word] = false;
+          },
+        }));
+      });
+      body.appendChild(quizWrap);
+      card.appendChild(body);
+    }
     return card;
   }
 
@@ -815,6 +887,10 @@
       exportAll();
     } else if (action === "switch-tab") {
       activeTab = t.getAttribute("data-tab");
+      render();
+    } else if (action === "toggle-vocab-card") {
+      var w = t.getAttribute("data-word");
+      expandedCards[w] = !expandedCards[w];
       render();
     }
   });
