@@ -140,7 +140,11 @@
     margin-bottom: 0.4rem;
     border-bottom: 1px solid var(--border);
     position: sticky;
-    top: 4.2rem;
+    /* Set from JS (measures the actual <header> height) rather than a
+       fixed guess -- the header's line count has already changed once
+       (the streak badge added a 3rd line), and a hardcoded offset silently
+       drifts out of sync and hides the tab bar behind the header. */
+    top: var(--header-h, 4.2rem);
     background: var(--bg);
     z-index: 4;
   }
@@ -183,12 +187,20 @@
   .status-pill { font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 999px; }
   .status-pill.done { background: rgba(52, 211, 153, 0.15); color: var(--good); }
   .status-pill.pending { background: var(--panel-2); color: var(--text-dim); }
+  .streak-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    margin-top: 0.4rem; padding: 0.25rem 0.6rem;
+    border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); color: var(--warn);
+  }
+  .streak-badge.zero { background: var(--panel-2); border-color: var(--border); color: var(--text-dim); font-weight: 400; }
 </style>
 </head>
 <body>
 <header>
   <h1>AI 職場多益自主學習系統</h1>
   <div class="sub" id="dateLine"></div>
+  <div id="streakBadge"></div>
 </header>
 <main id="app"></main>
 <footer>
@@ -207,6 +219,7 @@
   var LS_MISTAKES = "toeic.mistakeBank";
   var LS_SETTINGS = "toeic.settings";
   var LS_TIME_MODE = "toeic.timeMode";
+  var LS_ACTIVITY = "toeic.activityDates";
   var WEEKDAY_ZH = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 
   // ---------------------------------------------------------------------
@@ -234,6 +247,11 @@
   // (see renderVocabCard). Explicitly set to false to auto-collapse a
   // card once both of its Part 5 questions are answered.
   var expandedCards = {};
+  // Dates (YYYY-MM-DD) on which the learner submitted at least one quiz
+  // answer or graded a review card -- drives the streak badge. Deliberately
+  // generous ("did anything count today") rather than "finished everything",
+  // matching how streaks work in habit apps generally.
+  var activityDates = [];
   // Snapshot of today's due items, computed once per page load. Grading an
   // item mutates its next_review_date to the future, which would otherwise
   // make it vanish from a live-filtered list before the user sees the
@@ -319,6 +337,31 @@
   }
 
   // ---------------------------------------------------------------------
+  // Streak
+  // ---------------------------------------------------------------------
+  function recordActivity(today) {
+    if (activityDates.indexOf(today) === -1) {
+      activityDates.push(today);
+      saveLocal(LS_ACTIVITY, activityDates);
+    }
+  }
+  // Counts consecutive active days ending at `today`. If today has no
+  // activity yet, the streak still shows as alive off of yesterday (so it
+  // doesn't drop to 0 the moment the clock ticks past midnight before the
+  // learner has had a chance to do today's session) -- but doesn't count
+  // today itself until something is actually done.
+  function computeStreak(today) {
+    var set = {};
+    activityDates.forEach(function (d) { set[d] = true; });
+    var anchor = set[today] ? today : (set[addDaysStr(today, -1)] ? addDaysStr(today, -1) : null);
+    if (!anchor) return 0;
+    var count = 0;
+    var d = anchor;
+    while (set[d]) { count++; d = addDaysStr(d, -1); }
+    return count;
+  }
+
+  // ---------------------------------------------------------------------
   // Data mutation: ingesting today's content into the SRS banks
   // ---------------------------------------------------------------------
   function ingestVocabItems(items, today) {
@@ -387,6 +430,8 @@
     var app = document.getElementById("app");
     app.innerHTML = "";
     document.getElementById("dateLine").textContent = todayStr() + "（" + WEEKDAY_ZH[new Date().getDay()] + "）";
+    renderStreakBadge();
+    syncHeaderHeight();
 
     if (contentLoadError === "file-protocol") {
       app.appendChild(el(
@@ -413,6 +458,23 @@
     else if (activeTab === "mistakes") panel.appendChild(renderMistakeBankTab());
     else if (activeTab === "settings") panel.appendChild(renderExportImport());
     app.appendChild(panel);
+  }
+
+  function syncHeaderHeight() {
+    var header = document.querySelector("header");
+    if (!header) return;
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+
+  function renderStreakBadge() {
+    var el2 = document.getElementById("streakBadge");
+    if (!el2) return;
+    var n = computeStreak(todayStr());
+    if (n > 0) {
+      el2.innerHTML = '<span class="streak-badge">🔥 連續 ' + n + ' 天</span>';
+    } else {
+      el2.innerHTML = '<span class="streak-badge zero">今天開始你的第一天！</span>';
+    }
   }
 
   // Global chrome shown above the tabs regardless of which tab is active --
@@ -867,6 +929,7 @@
       var item = vocabBank.find(function (v) { return v.word === word; });
       if (item) { applySRS(item, correct, todayStr()); saveVocab(); }
       answerState[key] = Object.assign({}, answerState[key], { graded: true, correct: correct });
+      recordActivity(todayStr());
       render();
     } else if (action === "select-option") {
       answerState[key] = Object.assign({}, answerState[key], { selected: parseInt(t.value, 10) });
@@ -878,6 +941,7 @@
       var isCorrect = st.selected === cfg.correctIndex;
       answerState[key] = Object.assign({}, st, { submitted: true });
       if (cfg.onGraded) cfg.onGraded(isCorrect, st.selected);
+      recordActivity(todayStr());
       render();
     } else if (action === "difficulty-feedback") {
       settings.last_difficulty_feedback = { date: todayStr(), feedback: t.getAttribute("data-value") };
@@ -920,6 +984,7 @@
       return;
     }
     await seedFromDataFiles();
+    activityDates = loadLocal(LS_ACTIVITY, []);
 
     var today = todayStr();
     try {
