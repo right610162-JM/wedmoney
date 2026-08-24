@@ -210,6 +210,16 @@
   .mastery-dots { display: inline-flex; gap: 3px; }
   .mastery-dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--border); }
   .mastery-dots span.filled { background: var(--good); }
+  .field-row { margin-bottom: 0.9rem; }
+  .field-row label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+  .field-row select, .field-row input[type=number] { width: 100%; max-width: 260px; }
+  input[type=number] {
+    font-family: inherit; font-size: 0.9rem;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.7rem;
+  }
+  .info-list { font-size: 0.85rem; color: var(--text-dim); }
+  .info-list div { padding: 0.15rem 0; }
 </style>
 </head>
 <body>
@@ -482,7 +492,7 @@
     else if (activeTab === "review") panel.appendChild(renderReviewSection());
     else if (activeTab === "vocab") panel.appendChild(renderVocabBankTab());
     else if (activeTab === "mistakes") panel.appendChild(renderMistakeBankTab());
-    else if (activeTab === "settings") panel.appendChild(renderExportImport());
+    else if (activeTab === "settings") panel.appendChild(renderSettingsTab());
     app.appendChild(panel);
 
     restorePendingFocus();
@@ -1025,7 +1035,53 @@
   }
   var quizCallbacks = {};
 
-  function renderExportImport() {
+  // Preset difficulty bands the batch script's parse_baseline_range() can
+  // read directly. If the stored value doesn't match any preset (e.g. a
+  // difficulty-feedback shift landed on an odd range), it's added as an
+  // extra selected option so the real value is never silently misrepresented.
+  var DIFFICULTY_PRESETS = ["TOEIC 300-450", "TOEIC 400-550", "TOEIC 500-650", "TOEIC 600-750", "TOEIC 700-850", "TOEIC 800-950"];
+
+  function renderSettingsTab() {
+    var wrap = el('<div></div>');
+
+    var formCard = el('<div class="card"></div>');
+    formCard.appendChild(el("<h3>難度與提醒設定</h3>"));
+
+    var current = settings.difficulty_baseline || DIFFICULTY_PRESETS[2];
+    var options = DIFFICULTY_PRESETS.slice();
+    if (options.indexOf(current) === -1) options.unshift(current);
+    var diffRow = el('<div class="field-row"><label for="settingsDifficultySelect">難度基準（套用到下次批次產生的模組二／後續內容）</label></div>');
+    var diffSelect = el('<select id="settingsDifficultySelect"></select>');
+    options.forEach(function (opt) {
+      diffSelect.appendChild(el('<option value="' + esc(opt) + '"' + (opt === current ? " selected" : "") + '>' + esc(opt) + "</option>"));
+    });
+    diffRow.appendChild(diffSelect);
+    formCard.appendChild(diffRow);
+
+    var thresholdRow = el('<div class="field-row"><label for="settingsStockThreshold">內容庫存低於幾天時顯示提醒</label></div>');
+    thresholdRow.appendChild(el('<input type="number" id="settingsStockThreshold" min="1" max="30" value="' +
+      esc(settings.stock_warning_threshold != null ? settings.stock_warning_threshold : 7) + '">'));
+    formCard.appendChild(thresholdRow);
+
+    formCard.appendChild(el('<button class="primary" data-action="save-settings-panel">儲存設定</button>'));
+    formCard.appendChild(el(
+      '<div class="muted" style="margin-top:0.6rem">' +
+      "難度基準會在下次執行 <code>generate_daily_content.py</code> 時套用。App 只在本機瀏覽器儲存這份設定——" +
+      "若要讓批次腳本讀到你剛剛改的值，請用下方「匯出目前進度」，並用匯出的 settings.json 覆蓋 " +
+      "<code>toeic-system/data/settings.json</code>。內容庫存提醒天數則會立即套用到這個瀏覽器。</div>"
+    ));
+    wrap.appendChild(formCard);
+
+    var infoCard = el('<div class="card"></div>');
+    infoCard.appendChild(el("<h3>系統資訊</h3>"));
+    var info = el('<div class="info-list"></div>');
+    info.appendChild(el('<div>目前難度基準：' + esc(settings.difficulty_baseline || "（未設定）") + "</div>"));
+    info.appendChild(el('<div>內容庫存剩餘：' + (stockRemainingDays == null ? "偵測中..." : stockRemainingDays + " 天") + "</div>"));
+    info.appendChild(el('<div>上次批次產生時間：' + esc(settings.last_batch_generated_at || "尚未執行過") + "</div>"));
+    info.appendChild(el('<div>內容已產生至：' + esc(settings.last_batch_generated_through || "-") + "</div>"));
+    infoCard.appendChild(info);
+    wrap.appendChild(infoCard);
+
     var sec = el('<section><h2>跨裝置同步</h2></section>');
     var card = el('<div class="card"></div>');
     card.appendChild(el('<div class="muted">電腦與 iPhone 的資料各自獨立儲存。用「匯出」下載目前進度，再到另一台裝置用「匯入」載入。</div>'));
@@ -1036,7 +1092,9 @@
     importRow.appendChild(el('<label class="muted">匯入：<br><input type="file" id="importInput" accept=".json" multiple></label>'));
     card.appendChild(importRow);
     sec.appendChild(card);
-    return sec;
+    wrap.appendChild(sec);
+
+    return wrap;
   }
 
   // ---------------------------------------------------------------------
@@ -1127,6 +1185,16 @@
     } else if (action === "toggle-mistake-card") {
       var mid = t.getAttribute("data-id");
       expandedMistakes[mid] = !expandedMistakes[mid];
+      render();
+    } else if (action === "save-settings-panel") {
+      var diffSel = document.getElementById("settingsDifficultySelect");
+      var threshInput = document.getElementById("settingsStockThreshold");
+      if (diffSel) settings.difficulty_baseline = diffSel.value;
+      if (threshInput) {
+        var n = parseInt(threshInput.value, 10);
+        settings.stock_warning_threshold = isNaN(n) ? 7 : Math.max(1, Math.min(30, n));
+      }
+      saveSettings();
       render();
     }
   });
