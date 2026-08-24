@@ -1,0 +1,55 @@
+{
+  "date": "2026-08-28",
+  "weekday": "星期五",
+  "primary_module": "module2",
+  "vocab_items": [],
+  "grammar_items": [],
+  "reading_passage": {
+    "title": "[mock] Passage title",
+    "passage_text": "[mock] passage text.",
+    "listening_script": "[mock] listening script.",
+    "comprehension_questions": [
+      {
+        "question": "Mock Q0",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct_index": 0
+      },
+      {
+        "question": "Mock Q1",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct_index": 0
+      },
+      {
+        "question": "Mock Q2",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct_index": 0
+      },
+      {
+        "question": "Mock Q3",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct_index": 0
+      }
+    ]
+  },
+  "notes": "完成後請在 App 中回答「這篇難度合適嗎」，將回饋套用到下次批次產生"
+}

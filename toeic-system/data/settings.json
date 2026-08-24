@@ -3,7 +3,12 @@
   "last_difficulty_feedback": null,
   "content_stock_days": 30,
   "stock_warning_threshold": 7,
-  "last_batch_generated_at": null,
-  "last_batch_generated_through": null,
-  "module_scope": ["module1", "module2", "module3", "module5"]
+  "last_batch_generated_at": "2026-08-24T03:52:05",
+  "last_batch_generated_through": "2026-09-22",
+  "module_scope": [
+    "module1",
+    "module2",
+    "module3",
+    "module5"
+  ]
 }
