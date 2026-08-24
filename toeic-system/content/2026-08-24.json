@@ -1,0 +1,390 @@
+{
+  "date": "2026-08-24",
+  "weekday": "星期一",
+  "primary_module": "module1",
+  "vocab_items": [
+    {
+      "word": "procurement",
+      "root_analysis": "字首 pro-（向前、代表）+ 字根 cur-（源自拉丁文 curare，意為「照料、處理」）+ 字尾 -ment（名詞化字尾，表示動作或結果）。procure 原意是「設法取得、代人辦理」，procurement 即「代表組織去取得所需物資或服務」的正式流程，因此在商業英文中固定用來指「採購」。",
+      "core_meaning": "採購；獲得（尤指企業或政府正式取得物資、服務的流程）",
+      "collocations": [
+        "procurement process",
+        "procurement department",
+        "public procurement"
+      ],
+      "example_sentences": [
+        "The procurement department requires three vendor quotes before approving any purchase order over $10,000.",
+        "Our new procurement process has reduced average supplier lead time by two weeks."
+      ],
+      "part5_questions": [
+        {
+          "question": "The finance team is reviewing the company's ______ process to ensure all purchases comply with the new budget policy.",
+          "options": [
+            "procure",
+            "procurement",
+            "procured",
+            "procuring"
+          ],
+          "correct_index": 1,
+          "explanation": "空格前有定冠詞 the 與所有格 company's，後面接名詞 process 作為複合名詞的修飾語，需要名詞形態 procurement（採購），而非動詞 procure 或分詞形式。"
+        },
+        {
+          "question": "All suppliers must be ______ approved before the procurement team can issue a purchase order.",
+          "options": [
+            "formal",
+            "formally",
+            "formality",
+            "formalize"
+          ],
+          "correct_index": 1,
+          "explanation": "空格修飾動詞 approved（過去分詞作被動語態），需要副詞 formally（正式地）來修飾，而非形容詞 formal 或名詞 formality。"
+        }
+      ]
+    },
+    {
+      "word": "reimbursement",
+      "root_analysis": "字首 re-（再次、回）+ bours（源自古法文 bourse，意為「錢包、款項」）+ 字尾 -ment（名詞化）。reimburse 字面意思是「把錢放回某人的錢包」，引申為「償還墊付的款項」，reimbursement 即「報銷、核銷」在職場中常用於出差費用申請。",
+      "core_meaning": "報銷；償還（費用）",
+      "collocations": [
+        "expense reimbursement",
+        "reimbursement request",
+        "reimbursement policy"
+      ],
+      "example_sentences": [
+        "Please submit your expense reimbursement request within 30 days of the business trip.",
+        "The updated reimbursement policy now covers up to $50 per day for meals."
+      ],
+      "part5_questions": [
+        {
+          "question": "Employees who travel for work can request ______ for approved expenses such as meals and transportation.",
+          "options": [
+            "reimburse",
+            "reimbursement",
+            "reimbursed",
+            "reimbursing"
+          ],
+          "correct_index": 1,
+          "explanation": "動詞 request 後接受詞，需要名詞 reimbursement（報銷金額/報銷）；reimburse 是動詞原形，不能直接作受詞。"
+        },
+        {
+          "question": "All receipts must be ______ attached to the reimbursement form before submission to the accounting office.",
+          "options": [
+            "secure",
+            "securely",
+            "security",
+            "securing"
+          ],
+          "correct_index": 1,
+          "explanation": "空格修飾過去分詞 attached，須用副詞 securely（牢固地）而非形容詞 secure 或名詞 security。"
+        }
+      ]
+    },
+    {
+      "word": "subsidiary",
+      "root_analysis": "字根 sub-（在……之下）+ sid-（源自拉丁文 sedere，意為「坐」）+ 字尾 -iary（形容詞/名詞化）。字面意思是「坐在下方、輔助的」，引申為「附屬於母公司之下的機構」，即企業的子公司。",
+      "core_meaning": "子公司；附屬的",
+      "collocations": [
+        "wholly-owned subsidiary",
+        "overseas subsidiary",
+        "subsidiary company"
+      ],
+      "example_sentences": [
+        "The parent company established a wholly-owned subsidiary in Vietnam to reduce manufacturing costs.",
+        "Profits from the overseas subsidiary are consolidated into the group's annual report."
+      ],
+      "part5_questions": [
+        {
+          "question": "The Taiwanese firm operates several ______ across Southeast Asia, each managed by a local team.",
+          "options": [
+            "subsidiary",
+            "subsidiaries",
+            "subsidize",
+            "subsidized"
+          ],
+          "correct_index": 1,
+          "explanation": "several 後須接複數名詞，故選 subsidiaries（子公司們），而非單數 subsidiary 或動詞 subsidize（補貼）。"
+        },
+        {
+          "question": "As a ______ of Global Tech Inc., the branch must follow the parent company's compliance guidelines.",
+          "options": [
+            "subsidy",
+            "subsidiary",
+            "subsidize",
+            "subsidizing"
+          ],
+          "correct_index": 1,
+          "explanation": "空格為 as a ___ of 的補語，須用名詞 subsidiary（子公司），subsidy 意思是「補助金」，語意不符。"
+        }
+      ]
+    },
+    {
+      "word": "compliance",
+      "root_analysis": "字根 com-（共同、完全）+ ply（源自拉丁文 plicare，意為「摺疊、彎曲」，引申為「順從」）+ 字尾 -ance（名詞化）。comply 指「完全順從規定」，compliance 即企業「遵守法規」的行為，是職場常見詞彙。",
+      "core_meaning": "合規；遵從（法規、規定）",
+      "collocations": [
+        "regulatory compliance",
+        "compliance officer",
+        "in compliance with"
+      ],
+      "example_sentences": [
+        "The compliance officer reviews all contracts to ensure regulatory compliance before signing.",
+        "All employees must act in compliance with the company's data protection policy."
+      ],
+      "part5_questions": [
+        {
+          "question": "The new compliance officer will ______ all departments to identify potential regulatory risks.",
+          "options": [
+            "audit",
+            "auditing",
+            "audited",
+            "auditor"
+          ],
+          "correct_index": 0,
+          "explanation": "will 後須接動詞原形，audit（稽核）作為原形動詞正確；其餘皆為非動詞原形或名詞形式。"
+        },
+        {
+          "question": "The factory was found to be operating in full ______ with international safety standards.",
+          "options": [
+            "comply",
+            "compliance",
+            "compliant",
+            "compliantly"
+          ],
+          "correct_index": 1,
+          "explanation": "in full ___ with 為固定用法，須接名詞 compliance（合規），而非動詞 comply 或形容詞 compliant。"
+        }
+      ]
+    },
+    {
+      "word": "negotiate",
+      "root_analysis": "字根 neg-（否定）+ ot-（源自拉丁文 otium，意為「空閒」）+ 字尾 -iate（動詞化）。字面意思是「沒有空閒」，古羅馬時期指商人忙於交易的狀態，引申為「進行商業談判、協商」。",
+      "core_meaning": "協商；談判",
+      "collocations": [
+        "negotiate a contract",
+        "negotiate terms",
+        "negotiate with suppliers"
+      ],
+      "example_sentences": [
+        "The purchasing manager will negotiate the contract terms with the new supplier next week.",
+        "Both parties agreed to negotiate a lower price after reviewing the market rates."
+      ],
+      "part5_questions": [
+        {
+          "question": "The two companies spent several months in ______ before finally signing the merger agreement.",
+          "options": [
+            "negotiate",
+            "negotiation",
+            "negotiator",
+            "negotiable"
+          ],
+          "correct_index": 1,
+          "explanation": "介系詞 in 後須接名詞，negotiation（協商，過程）正確；negotiator 指「協商者（人）」，語意不符句意。"
+        },
+        {
+          "question": "The price listed on the website is ______, so customers are welcome to make an offer.",
+          "options": [
+            "negotiate",
+            "negotiation",
+            "negotiable",
+            "negotiator"
+          ],
+          "correct_index": 2,
+          "explanation": "be 動詞後須接形容詞作主詞補語，negotiable（可協商的）符合句意與詞性。"
+        }
+      ]
+    },
+    {
+      "word": "inventory",
+      "root_analysis": "字根 in-（在……內）+ vent-（源自拉丁文 invenire，意為「找到、發現」）+ 字尾 -ory（名詞化，表場所或清單）。原意是「清點找到的東西」，引申為「盤點庫存清單」，即企業倉庫中的存貨。",
+      "core_meaning": "庫存；存貨清單",
+      "collocations": [
+        "inventory management",
+        "conduct an inventory",
+        "inventory levels"
+      ],
+      "example_sentences": [
+        "The warehouse team conducts a full inventory check at the end of every quarter.",
+        "Poor inventory management led to a shortage of raw materials last month."
+      ],
+      "part5_questions": [
+        {
+          "question": "The new software allows managers to track ______ levels in real time across all warehouses.",
+          "options": [
+            "invent",
+            "inventory",
+            "inventive",
+            "inventing"
+          ],
+          "correct_index": 1,
+          "explanation": "空格為名詞修飾 levels 之複合名詞，需用 inventory（庫存），而非動詞 invent（發明）或形容詞 inventive（有創造力的）。"
+        },
+        {
+          "question": "Staff members are required to ______ all incoming shipments before adding them to the warehouse system.",
+          "options": [
+            "inventory",
+            "inventoried",
+            "inventories",
+            "inventorying"
+          ],
+          "correct_index": 0,
+          "explanation": "are required to 後須接動詞原形，inventory 亦可作動詞使用，意為「將……列入庫存清單」。"
+        }
+      ]
+    },
+    {
+      "word": "deadline",
+      "root_analysis": "字面組合字：dead（死的）+ line（線）。源自19世紀美國監獄用語，指囚犯不得跨越的界線，越界即遭射殺；20世紀後轉為新聞業用語，指「稿件必須繳交的最後期限」，現廣泛用於職場指「截止日期」。",
+      "core_meaning": "截止日期；最後期限",
+      "collocations": [
+        "meet a deadline",
+        "tight deadline",
+        "extend the deadline"
+      ],
+      "example_sentences": [
+        "The design team worked overtime to meet the tight deadline for the product launch.",
+        "The client agreed to extend the deadline by one week due to the additional requirements."
+      ],
+      "part5_questions": [
+        {
+          "question": "Because the project deadline was moved up, the team had to work ______ to finish on time.",
+          "options": [
+            "efficient",
+            "efficiently",
+            "efficiency",
+            "efficient"
+          ],
+          "correct_index": 1,
+          "explanation": "空格修飾動詞 work，須用副詞 efficiently（有效率地）。"
+        },
+        {
+          "question": "The report must be submitted no later than the ______ set by the project manager.",
+          "options": [
+            "dead",
+            "deadline",
+            "deadly",
+            "deadening"
+          ],
+          "correct_index": 1,
+          "explanation": "須用複合名詞 deadline（截止日期），其餘選項語意或詞性皆不符。"
+        }
+      ]
+    },
+    {
+      "word": "invoice",
+      "root_analysis": "源自古法文 envoyer（寄送）的複數形式 envois，經法律英文簡化為 invoice，原意是「寄送的貨品清單」，後來專指「請款單、發票」，是商業交易中請求付款的正式文件。",
+      "core_meaning": "發票；請款單；開立發票",
+      "collocations": [
+        "issue an invoice",
+        "invoice number",
+        "outstanding invoice"
+      ],
+      "example_sentences": [
+        "The supplier will issue an invoice once the goods have been shipped.",
+        "Please reference the invoice number when making your payment."
+      ],
+      "part5_questions": [
+        {
+          "question": "The accounting department will ______ the client as soon as the order is confirmed.",
+          "options": [
+            "invoice",
+            "invoicing",
+            "invoiced",
+            "invoices"
+          ],
+          "correct_index": 0,
+          "explanation": "情態助動詞 will 後須接動詞原形，invoice 亦可作動詞（開立發票）。"
+        },
+        {
+          "question": "According to the ______ terms, payment is due within 30 days of the invoice date.",
+          "options": [
+            "invoice",
+            "invoicing",
+            "invoiced",
+            "invoicer"
+          ],
+          "correct_index": 0,
+          "explanation": "空格為名詞修飾 terms 的複合名詞，須用 invoice（發票）作形容詞性修飾語。"
+        }
+      ]
+    },
+    {
+      "word": "warranty",
+      "root_analysis": "源自古法文 garantie，與 guarantee（保證）同源，字母 g 在英文中演變為 w（如 war 與 guerre 同源）。warranty 指廠商對產品品質「提供的正式保證」，即保固服務。",
+      "core_meaning": "保固；保證書",
+      "collocations": [
+        "warranty period",
+        "under warranty",
+        "extend the warranty"
+      ],
+      "example_sentences": [
+        "The laptop comes with a one-year warranty that covers all manufacturing defects.",
+        "Since the device is still under warranty, the repair will be free of charge."
+      ],
+      "part5_questions": [
+        {
+          "question": "Customers who purchase the extended ______ will receive free repairs for up to three years.",
+          "options": [
+            "warrant",
+            "warranty",
+            "warranted",
+            "warranting"
+          ],
+          "correct_index": 1,
+          "explanation": "空格為形容詞 extended 所修飾的名詞，須用 warranty（保固）。"
+        },
+        {
+          "question": "The manufacturer ______ that all parts will be free from defects for two years.",
+          "options": [
+            "warrants",
+            "warranty",
+            "warranted",
+            "warranting"
+          ],
+          "correct_index": 0,
+          "explanation": "主詞 The manufacturer 為第三人稱單數，須用現在式動詞 warrants（保證），warrant 亦可作動詞使用。"
+        }
+      ]
+    },
+    {
+      "word": "logistics",
+      "root_analysis": "字根源自希臘文 logistikos，意為「精於計算的」，法文轉為 logistique，原指「軍隊補給與調度的科學」，現代商業英文中引申為「貨物運輸、倉儲與供應鏈管理」的統稱。",
+      "core_meaning": "物流；後勤管理",
+      "collocations": [
+        "logistics company",
+        "supply chain logistics",
+        "logistics coordinator"
+      ],
+      "example_sentences": [
+        "The logistics company is responsible for delivering all shipments within 48 hours.",
+        "As the new logistics coordinator, she oversees warehouse operations and delivery schedules."
+      ],
+      "part5_questions": [
+        {
+          "question": "The company outsourced its ______ operations to a third-party provider last year.",
+          "options": [
+            "logistic",
+            "logistics",
+            "logistical",
+            "logistically"
+          ],
+          "correct_index": 1,
+          "explanation": "logistics 作名詞修飾 operations，形成複合名詞，此處為固定慣用寫法。"
+        },
+        {
+          "question": "From a ______ standpoint, shipping the components separately would be more cost-effective.",
+          "options": [
+            "logistics",
+            "logistical",
+            "logistically",
+            "logistic"
+          ],
+          "correct_index": 1,
+          "explanation": "空格修飾名詞 standpoint，須用形容詞 logistical（物流上的）。"
+        }
+      ]
+    }
+  ],
+  "grammar_items": [],
+  "reading_passage": null,
+  "notes": ""
+}

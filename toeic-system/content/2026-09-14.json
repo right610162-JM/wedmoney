@@ -1,0 +1,390 @@
+{
+  "date": "2026-09-14",
+  "weekday": "星期一",
+  "primary_module": "module1",
+  "vocab_items": [
+    {
+      "word": "placeholder0",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder1",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder2",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder3",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder4",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder5",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder6",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder7",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder8",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    },
+    {
+      "word": "placeholder9",
+      "root_analysis": "[mock] 字根字首說明",
+      "core_meaning": "[mock] 核心字義",
+      "collocations": [
+        "collocation A",
+        "collocation B",
+        "collocation C"
+      ],
+      "example_sentences": [
+        "Example sentence one.",
+        "Example sentence two."
+      ],
+      "part5_questions": [
+        {
+          "question": "Mock Q0",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        },
+        {
+          "question": "Mock Q1",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "correct_index": 0,
+          "explanation": "[mock]"
+        }
+      ]
+    }
+  ],
+  "grammar_items": [],
+  "reading_passage": null,
+  "notes": ""
+}

@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 職場多益自主學習系統</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="多益學習">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --panel: #1a2436;
+    --panel-2: #212d42;
+    --border: #2d3a52;
+    --text: #e6ebf5;
+    --text-dim: #9aa7bd;
+    --accent: #60a5fa;
+    --good: #34d399;
+    --bad: #f87171;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
+    line-height: 1.55;
+    padding-bottom: 3rem;
+  }
+  header {
+    padding: 1.1rem 1rem 0.8rem;
+    position: sticky;
+    top: 0;
+    background: linear-gradient(var(--bg) 85%, transparent);
+    z-index: 5;
+  }
+  header h1 { font-size: 1.15rem; margin: 0 0 0.15rem; }
+  header .sub { color: var(--text-dim); font-size: 0.85rem; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 1rem; }
+  .banner {
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    margin: 0.6rem 0;
+    font-size: 0.88rem;
+  }
+  .banner.warn { background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); color: var(--warn); }
+  .banner.info { background: rgba(96, 165, 250, 0.1); border: 1px solid rgba(96, 165, 250, 0.3); color: var(--accent); }
+  .banner.error { background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); color: var(--bad); }
+  section { margin: 1.4rem 0; }
+  section > h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    margin: 0 0 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.7rem;
+  }
+  .card h3 { margin: 0 0 0.35rem; font-size: 1.02rem; }
+  .muted { color: var(--text-dim); font-size: 0.85rem; }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--text-dim);
+    margin-left: 0.4rem;
+  }
+  .tag-collocation {
+    display: inline-block;
+    background: var(--panel-2);
+    border-radius: 6px;
+    padding: 0.1rem 0.5rem;
+    margin: 0.15rem 0.25rem 0.15rem 0;
+    font-size: 0.85rem;
+  }
+  .example { color: var(--text-dim); font-size: 0.9rem; margin: 0.15rem 0; }
+  button {
+    font-family: inherit;
+    font-size: 0.88rem;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #06121f; border-color: var(--accent); font-weight: 600; }
+  button.good { background: var(--good); color: #06251b; border-color: var(--good); }
+  button.bad { background: var(--bad); color: #2b0d0d; border-color: var(--bad); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button + button { margin-left: 0.5rem; }
+  .quiz { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+  .quiz-q { font-size: 0.92rem; margin-bottom: 0.4rem; }
+  .quiz-opt { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.3rem 0; font-size: 0.9rem; }
+  .quiz-opt input { margin-top: 0.25rem; }
+  .quiz-result { margin-top: 0.5rem; padding: 0.55rem 0.7rem; border-radius: 8px; font-size: 0.88rem; }
+  .quiz-result.correct { background: rgba(52, 211, 153, 0.12); color: var(--good); }
+  .quiz-result.wrong { background: rgba(248, 113, 113, 0.12); color: var(--bad); }
+  .flip-back { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed var(--border); }
+  .actions-row { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .file-import { display: inline-block; }
+  input[type=file] { color: var(--text-dim); font-size: 0.82rem; max-width: 100%; }
+  footer { max-width: 640px; margin: 2rem auto 0; padding: 0 1rem; color: var(--text-dim); font-size: 0.8rem; }
+  footer a { color: var(--accent); }
+  .empty { color: var(--text-dim); font-size: 0.9rem; padding: 0.5rem 0; }
+  .stat-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem; flex: 1; min-width: 110px; }
+  .stat .n { font-size: 1.4rem; font-weight: 700; }
+  .stat .l { font-size: 0.78rem; color: var(--text-dim); }
+  .time-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .time-toggle button { border: none; border-radius: 0; margin: 0; }
+  .time-toggle button.active { background: var(--accent); color: #06121f; font-weight: 600; }
+  .top-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 0; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .top-controls .label { font-size: 0.88rem; color: var(--text-dim); }
+  .tabbar {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding: 0.3rem 0 0.7rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    /* Set from JS (measures the actual <header> height) rather than a
+       fixed guess -- the header's line count has already changed once
+       (the streak badge added a 3rd line), and a hardcoded offset silently
+       drifts out of sync and hides the tab bar behind the header. */
+    top: var(--header-h, 4.2rem);
+    background: var(--bg);
+    z-index: 4;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.4rem 0.7rem;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--border); font-weight: 600; }
+  .tab-badge {
+    display: inline-block;
+    min-width: 1.1rem;
+    padding: 0 0.3rem;
+    margin-left: 0.3rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #06121f;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .progress-line { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .progress-bar-track {
+    flex: 1; height: 6px; border-radius: 999px; background: var(--panel-2); overflow: hidden;
+  }
+  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .progress-count { font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; }
+  .collapsible-card .card-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    cursor: pointer;
+  }
+  .collapsible-card .chevron { color: var(--text-dim); font-size: 0.8rem; transition: transform 0.15s; }
+  .collapsible-card.expanded .chevron { transform: rotate(90deg); }
+  .collapsible-card .card-body { margin-top: 0.7rem; cursor: default; }
+  .status-pill { font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 999px; }
+  .status-pill.done { background: rgba(52, 211, 153, 0.15); color: var(--good); }
+  .status-pill.pending { background: var(--panel-2); color: var(--text-dim); }
+  .streak-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    margin-top: 0.4rem; padding: 0.25rem 0.6rem;
+    border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); color: var(--warn);
+  }
+  .streak-badge.zero { background: var(--panel-2); border-color: var(--border); color: var(--text-dim); font-weight: 400; }
+  .browse-controls { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+  .browse-controls input[type=search] {
+    flex: 1; min-width: 140px;
+    font-family: inherit; font-size: 0.9rem;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.7rem;
+  }
+  select {
+    font-family: inherit; font-size: 0.85rem;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.6rem;
+  }
+  .mastery-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem; }
+  .mastery-dots { display: inline-flex; gap: 3px; }
+  .mastery-dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--border); }
+  .mastery-dots span.filled { background: var(--good); }
+  .field-row { margin-bottom: 0.9rem; }
+  .field-row label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+  .field-row select, .field-row input[type=number] { width: 100%; max-width: 260px; }
+  input[type=number] {
+    font-family: inherit; font-size: 0.9rem;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.45rem 0.7rem;
+  }
+  .info-list { font-size: 0.85rem; color: var(--text-dim); }
+  .info-list div { padding: 0.15rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 職場多益自主學習系統</h1>
+  <div class="sub" id="dateLine"></div>
+  <div id="streakBadge"></div>
+</header>
+<main id="app"></main>
+<footer>
+  離線靜態頁面。內容由 <code>scripts/generate_daily_content.py</code> 批次產生，App 本身不呼叫任何 API。
+  首次使用請見 <a href="README.md">README.md</a>。
+</footer>
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------------
+  // Constants
+  // ---------------------------------------------------------------------
+  var SRS_STAGE_DAYS = [1, 3, 7, 14, 30];
+  var LS_VOCAB = "toeic.vocabBank";
+  var LS_MISTAKES = "toeic.mistakeBank";
+  var LS_SETTINGS = "toeic.settings";
+  var LS_TIME_MODE = "toeic.timeMode";
+  var LS_ACTIVITY = "toeic.activityDates";
+  var WEEKDAY_ZH = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+  // ---------------------------------------------------------------------
+  // State (in-memory mirrors of localStorage; answerState is render-only
+  // and intentionally not persisted -- quiz selections reset on reload,
+  // which is fine since a submitted answer already wrote its SRS/mistake
+  // side effects before the state is discarded)
+  // ---------------------------------------------------------------------
+  var vocabBank = [];
+  var mistakeBank = [];
+  var settings = {};
+  var todayContent = null;
+  var contentLoadError = null; // 'missing' | 'network' | null
+  var stockRemainingDays = null;
+  var timeMode = localStorage.getItem(LS_TIME_MODE) || "60";
+  var answerState = {}; // key -> { selected, submitted }
+  // Which tab panel is showing. Set once in init() -- defaults to "review"
+  // when there are due items so today's session still opens on review first
+  // (matching the spec's "複習永遠排在最前面"), else "today". Not persisted
+  // across reloads on purpose: the due-first default should win again every
+  // time the app is opened on a new day, not whatever tab was last open.
+  var activeTab = "today";
+  // Vocab card expand/collapse state (word -> bool). Not persisted --
+  // cards always start collapsed on a fresh load, which is the point
+  // (see renderVocabCard). Explicitly set to false to auto-collapse a
+  // card once both of its Part 5 questions are answered.
+  var expandedCards = {};
+  // Dates (YYYY-MM-DD) on which the learner submitted at least one quiz
+  // answer or graded a review card -- drives the streak badge. Deliberately
+  // generous ("did anything count today") rather than "finished everything",
+  // matching how streaks work in habit apps generally.
+  var activityDates = [];
+  // 單字庫/錯題本 browse-tab state -- not persisted, resets on reload.
+  var vocabSearch = "";
+  var vocabSort = "stage";
+  var expandedMistakes = {}; // mistake.id -> bool, separate from expandedCards (keyed by word)
+  var mistakeSearch = "";
+  var mistakeSort = "stage";
+  // Remembers which search input to refocus after a re-render triggered by
+  // typing -- render() rebuilds the whole #app tree on every call, which
+  // would otherwise drop keyboard focus after every keystroke.
+  var pendingFocus = null; // { id, pos } | null
+  // Snapshot of today's due items, computed once per page load. Grading an
+  // item mutates its next_review_date to the future, which would otherwise
+  // make it vanish from a live-filtered list before the user sees the
+  // correct/incorrect feedback -- so the visible set stays fixed for the
+  // session and only the item's rendered state (graded/submitted) changes.
+  var reviewQueueSnapshot = [];
+
+  // ---------------------------------------------------------------------
+  // Date helpers
+  // ---------------------------------------------------------------------
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function addDaysStr(baseStr, days) {
+    var d = new Date(baseStr + "T00:00:00");
+    d.setDate(d.getDate() + days);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function startOfWeekStr(baseStr) {
+    var d = new Date(baseStr + "T00:00:00");
+    var day = d.getDay(); // 0=Sun
+    var diffToMonday = day === 0 ? -6 : 1 - day;
+    d.setDate(d.getDate() + diffToMonday);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  // ---------------------------------------------------------------------
+  // Storage
+  // ---------------------------------------------------------------------
+  function loadLocal(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function saveLocal(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage full/unavailable */ }
+  }
+  function saveVocab() { saveLocal(LS_VOCAB, vocabBank); }
+  function saveMistakes() { saveLocal(LS_MISTAKES, mistakeBank); }
+  function saveSettings() { saveLocal(LS_SETTINGS, settings); }
+
+  async function fetchJSON(path) {
+    var res = await fetch(path, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  async function seedFromDataFiles() {
+    var hasVocab = localStorage.getItem(LS_VOCAB) !== null;
+    var hasMistakes = localStorage.getItem(LS_MISTAKES) !== null;
+    var hasSettings = localStorage.getItem(LS_SETTINGS) !== null;
+    vocabBank = hasVocab ? loadLocal(LS_VOCAB, []) : await safeFetch("data/vocab-bank.json", []);
+    mistakeBank = hasMistakes ? loadLocal(LS_MISTAKES, []) : await safeFetch("data/mistake-bank.json", []);
+    settings = hasSettings ? loadLocal(LS_SETTINGS, {}) : await safeFetch("data/settings.json", {});
+    if (!hasVocab) saveVocab();
+    if (!hasMistakes) saveMistakes();
+    if (!hasSettings) saveSettings();
+  }
+  async function safeFetch(path, fallback) {
+    try { return await fetchJSON(path); } catch (e) { return fallback; }
+  }
+
+  // ---------------------------------------------------------------------
+  // Spaced repetition
+  // ---------------------------------------------------------------------
+  function applySRS(item, correct, today) {
+    if (correct) {
+      item.review_stage = Math.min((item.review_stage || 0) + 1, SRS_STAGE_DAYS.length - 1);
+      item.correct_streak = (item.correct_streak || 0) + 1;
+    } else {
+      item.review_stage = 0;
+      item.correct_streak = 0;
+    }
+    item.next_review_date = addDaysStr(today, SRS_STAGE_DAYS[item.review_stage]);
+  }
+  function scheduleNewItem(item, today) {
+    item.review_stage = 0;
+    item.correct_streak = 0;
+    item.next_review_date = addDaysStr(today, SRS_STAGE_DAYS[0]);
+  }
+
+  // ---------------------------------------------------------------------
+  // Streak
+  // ---------------------------------------------------------------------
+  function recordActivity(today) {
+    if (activityDates.indexOf(today) === -1) {
+      activityDates.push(today);
+      saveLocal(LS_ACTIVITY, activityDates);
+    }
+  }
+  // Counts consecutive active days ending at `today`. If today has no
+  // activity yet, the streak still shows as alive off of yesterday (so it
+  // doesn't drop to 0 the moment the clock ticks past midnight before the
+  // learner has had a chance to do today's session) -- but doesn't count
+  // today itself until something is actually done.
+  function computeStreak(today) {
+    var set = {};
+    activityDates.forEach(function (d) { set[d] = true; });
+    var anchor = set[today] ? today : (set[addDaysStr(today, -1)] ? addDaysStr(today, -1) : null);
+    if (!anchor) return 0;
+    var count = 0;
+    var d = anchor;
+    while (set[d]) { count++; d = addDaysStr(d, -1); }
+    return count;
+  }
+
+  // ---------------------------------------------------------------------
+  // Data mutation: ingesting today's content into the SRS banks
+  // ---------------------------------------------------------------------
+  function ingestVocabItems(items, today) {
+    var existingWords = {};
+    vocabBank.forEach(function (v) { existingWords[v.word] = true; });
+    var added = false;
+    items.forEach(function (it) {
+      if (existingWords[it.word]) return;
+      var entry = Object.assign({}, it, { added_date: today });
+      scheduleNewItem(entry, today);
+      vocabBank.push(entry);
+      existingWords[it.word] = true;
+      added = true;
+    });
+    if (added) saveVocab();
+  }
+
+  function addMistake(entry, today) {
+    var existing = mistakeBank.find(function (m) { return m.question === entry.question; });
+    if (existing) {
+      Object.assign(existing, entry);
+      scheduleNewItem(existing, today);
+    } else {
+      entry.added_date = today;
+      scheduleNewItem(entry, today);
+      mistakeBank.push(entry);
+    }
+    saveMistakes();
+  }
+
+  // ---------------------------------------------------------------------
+  // Stock probing: static hosting has no directory listing, so we walk
+  // forward from today asking for content/{date}.json until the first
+  // miss. Capped at 60 lookups -- more than the 30-day default batch.
+  // ---------------------------------------------------------------------
+  async function probeStock(today, cap) {
+    var count = 0;
+    for (var i = 0; i < cap; i++) {
+      var d = addDaysStr(today, i);
+      try {
+        var res = await fetch("content/" + d + ".json", { method: "HEAD", cache: "no-store" });
+        if (!res.ok) break;
+        count++;
+      } catch (e) {
+        return null; // network/file:// failure -- can't determine stock
+      }
+    }
+    return count;
+  }
+
+  // ---------------------------------------------------------------------
+  // Rendering
+  // ---------------------------------------------------------------------
+  function el(html) {
+    var t = document.createElement("template");
+    t.innerHTML = html.trim();
+    return t.content.firstChild;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function render() {
+    var app = document.getElementById("app");
+    app.innerHTML = "";
+    document.getElementById("dateLine").textContent = todayStr() + "（" + WEEKDAY_ZH[new Date().getDay()] + "）";
+    renderStreakBadge();
+    syncHeaderHeight();
+
+    if (contentLoadError === "file-protocol") {
+      app.appendChild(el(
+        '<div class="banner error">此頁面目前以 file:// 直接開啟，瀏覽器會擋掉本機資料讀取。' +
+        "請改用本機伺服器（例如 <code>python3 -m http.server</code>）或部署到 GitHub Pages 等 HTTPS 環境後再開啟。</div>"
+      ));
+      return;
+    }
+
+    if (stockRemainingDays !== null && stockRemainingDays < (settings.stock_warning_threshold || 7)) {
+      app.appendChild(el(
+        '<div class="banner warn">內容庫存只剩 ' + stockRemainingDays + ' 天。請在有網路的環境重新執行 ' +
+        "<code>scripts/generate_daily_content.py</code> 補充內容。</div>"
+      ));
+    }
+
+    app.appendChild(renderTopControls());
+    app.appendChild(renderTabBar());
+
+    var panel = el('<div id="tabPanel"></div>');
+    if (activeTab === "today") panel.appendChild(renderMainSection());
+    else if (activeTab === "review") panel.appendChild(renderReviewSection());
+    else if (activeTab === "vocab") panel.appendChild(renderVocabBankTab());
+    else if (activeTab === "mistakes") panel.appendChild(renderMistakeBankTab());
+    else if (activeTab === "settings") panel.appendChild(renderSettingsTab());
+    app.appendChild(panel);
+
+    restorePendingFocus();
+  }
+
+  // render() rebuilds the whole #app tree from scratch on every call, which
+  // would otherwise steal focus away from a search box after each keystroke.
+  function restorePendingFocus() {
+    if (!pendingFocus) return;
+    var target = document.getElementById(pendingFocus.id);
+    if (target) {
+      target.focus();
+      try { target.setSelectionRange(pendingFocus.pos, pendingFocus.pos); } catch (e) { /* not a text-selectable input */ }
+    }
+    pendingFocus = null;
+  }
+
+  function syncHeaderHeight() {
+    var header = document.querySelector("header");
+    if (!header) return;
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+
+  function renderStreakBadge() {
+    var el2 = document.getElementById("streakBadge");
+    if (!el2) return;
+    var n = computeStreak(todayStr());
+    if (n > 0) {
+      el2.innerHTML = '<span class="streak-badge">🔥 連續 ' + n + ' 天</span>';
+    } else {
+      el2.innerHTML = '<span class="streak-badge zero">今天開始你的第一天！</span>';
+    }
+  }
+
+  // Global chrome shown above the tabs regardless of which tab is active --
+  // the 30/60-minute choice affects both today's content slicing (renderMainSection)
+  // and the review queue's per-session limit (renderReviewSection), so it lives
+  // here rather than inside either tab panel.
+  function renderTopControls() {
+    var wrap = el('<div class="top-controls"></div>');
+    wrap.appendChild(el('<span class="label">今天有多少時間？</span>'));
+    wrap.appendChild(el(
+      '<span class="time-toggle" id="timeToggle">' +
+      '<button data-time="30"' + (timeMode === "30" ? ' class="active"' : "") + '>30 分</button>' +
+      '<button data-time="60"' + (timeMode === "60" ? ' class="active"' : "") + '>60 分</button>' +
+      "</span>"
+    ));
+    return wrap;
+  }
+
+  function renderTabBar() {
+    var dueCount = reviewQueueSnapshot.length;
+    var tabs = [
+      { id: "today", label: "今日" },
+      { id: "review", label: "複習", badge: dueCount > 0 ? dueCount : null },
+      { id: "vocab", label: "單字庫" },
+      { id: "mistakes", label: "錯題本" },
+      { id: "settings", label: "設定" },
+    ];
+    var nav = el('<nav class="tabbar"></nav>');
+    tabs.forEach(function (t) {
+      var btn = el('<button class="tab-btn' + (activeTab === t.id ? " active" : "") +
+        '" data-action="switch-tab" data-tab="' + t.id + '">' + t.label +
+        (t.badge ? '<span class="tab-badge">' + t.badge + "</span>" : "") + "</button>");
+      nav.appendChild(btn);
+    });
+    return nav;
+  }
+
+  // Shared sort for both browse tabs. "stage" (least mastered / most in
+  // need of practice first) is the default since that's the most actionable
+  // ordering for a learner deciding what to look at; "due" surfaces what's
+  // coming up soonest; "newest" is a simple recency view.
+  function sortBrowseEntries(arr, mode) {
+    var copy = arr.slice();
+    if (mode === "due") {
+      copy.sort(function (a, b) { return a.next_review_date < b.next_review_date ? -1 : (a.next_review_date > b.next_review_date ? 1 : 0); });
+    } else if (mode === "newest") {
+      copy.sort(function (a, b) { return (b.added_date || "") < (a.added_date || "") ? -1 : ((b.added_date || "") > (a.added_date || "") ? 1 : 0); });
+    } else {
+      copy.sort(function (a, b) { return (a.review_stage || 0) - (b.review_stage || 0); });
+    }
+    return copy;
+  }
+  function masteryDots(stage) {
+    var dots = "";
+    for (var i = 0; i < SRS_STAGE_DAYS.length; i++) {
+      dots += '<span class="' + (i <= (stage || 0) ? "filled" : "") + '"></span>';
+    }
+    return '<span class="mastery-dots">' + dots + "</span>";
+  }
+
+  function renderVocabBankTab() {
+    var wrap = el('<div></div>');
+    var controls = el('<div class="browse-controls"></div>');
+    controls.appendChild(el('<input type="search" id="vocabSearchInput" placeholder="搜尋單字或釋義..." value="' + esc(vocabSearch) + '">'));
+    var sortSel = el(
+      '<select id="vocabSortSelect">' +
+      '<option value="stage"' + (vocabSort === "stage" ? " selected" : "") + '>依熟練度（低到高）</option>' +
+      '<option value="due"' + (vocabSort === "due" ? " selected" : "") + '>依下次複習日</option>' +
+      '<option value="newest"' + (vocabSort === "newest" ? " selected" : "") + '>依加入日期（新到舊）</option>' +
+      "</select>"
+    );
+    controls.appendChild(sortSel);
+    wrap.appendChild(controls);
+
+    var q = vocabSearch.trim().toLowerCase();
+    var filtered = vocabBank.filter(function (v) {
+      if (!q) return true;
+      return v.word.toLowerCase().indexOf(q) !== -1 || (v.core_meaning || "").toLowerCase().indexOf(q) !== -1;
+    });
+    wrap.appendChild(el('<div class="muted" style="margin-bottom:0.5rem">共 ' + filtered.length + ' / ' + vocabBank.length + " 個單字</div>"));
+
+    if (vocabBank.length === 0) {
+      wrap.appendChild(el('<div class="empty">尚未累積任何單字，完成模組一的每日任務後會自動加入這裡。</div>'));
+      return wrap;
+    }
+    if (filtered.length === 0) {
+      wrap.appendChild(el('<div class="empty">沒有符合搜尋的單字。</div>'));
+      return wrap;
+    }
+
+    sortBrowseEntries(filtered, vocabSort).forEach(function (v) {
+      var isExpanded = !!expandedCards[v.word];
+      var card = el('<div class="card collapsible-card' + (isExpanded ? " expanded" : "") + '"></div>');
+      var header = el('<div class="card-header" data-action="toggle-vocab-card" data-word="' + esc(v.word) + '"></div>');
+      var left = el('<div></div>');
+      left.appendChild(el('<h3 style="margin:0">' + esc(v.word) + "</h3>"));
+      left.appendChild(el(
+        '<div class="mastery-row"><span class="muted">熟練度</span>' + masteryDots(v.review_stage) +
+        '<span class="muted">下次複習：' + esc(v.next_review_date) + "</span></div>"
+      ));
+      header.appendChild(left);
+      header.appendChild(el('<span class="chevron">▸</span>'));
+      card.appendChild(header);
+      if (isExpanded) {
+        var body = el('<div class="card-body"></div>');
+        body.appendChild(el('<div>' + esc(v.core_meaning) + "</div>"));
+        body.appendChild(el('<div class="muted" style="margin-top:0.4rem">' + esc(v.root_analysis) + "</div>"));
+        var collocWrap = el('<div style="margin-top:0.3rem"></div>');
+        (v.collocations || []).forEach(function (c) { collocWrap.appendChild(el('<span class="tag-collocation">' + esc(c) + "</span>")); });
+        body.appendChild(collocWrap);
+        (v.example_sentences || []).forEach(function (s) { body.appendChild(el('<div class="example">' + esc(s) + "</div>")); });
+        card.appendChild(body);
+      }
+      wrap.appendChild(card);
+    });
+    return wrap;
+  }
+
+  function renderMistakeBankTab() {
+    var wrap = el('<div></div>');
+    var controls = el('<div class="browse-controls"></div>');
+    controls.appendChild(el('<input type="search" id="mistakeSearchInput" placeholder="搜尋題目內容..." value="' + esc(mistakeSearch) + '">'));
+    var sortSel = el(
+      '<select id="mistakeSortSelect">' +
+      '<option value="stage"' + (mistakeSort === "stage" ? " selected" : "") + '>依熟練度（低到高）</option>' +
+      '<option value="due"' + (mistakeSort === "due" ? " selected" : "") + '>依下次複習日</option>' +
+      '<option value="newest"' + (mistakeSort === "newest" ? " selected" : "") + '>依加入日期（新到舊）</option>' +
+      "</select>"
+    );
+    controls.appendChild(sortSel);
+    wrap.appendChild(controls);
+
+    var q = mistakeSearch.trim().toLowerCase();
+    var filtered = mistakeBank.filter(function (m) {
+      if (!q) return true;
+      return (m.question || "").toLowerCase().indexOf(q) !== -1;
+    });
+    wrap.appendChild(el('<div class="muted" style="margin-bottom:0.5rem">共 ' + filtered.length + ' / ' + mistakeBank.length + " 題錯題</div>"));
+
+    if (mistakeBank.length === 0) {
+      wrap.appendChild(el('<div class="empty">目前沒有錯題，繼續保持！</div>'));
+      return wrap;
+    }
+    if (filtered.length === 0) {
+      wrap.appendChild(el('<div class="empty">沒有符合搜尋的錯題。</div>'));
+      return wrap;
+    }
+
+    sortBrowseEntries(filtered, mistakeSort).forEach(function (m) {
+      var isExpanded = !!expandedMistakes[m.id];
+      var card = el('<div class="card collapsible-card' + (isExpanded ? " expanded" : "") + '"></div>');
+      var header = el('<div class="card-header" data-action="toggle-mistake-card" data-id="' + esc(m.id) + '"></div>');
+      var left = el('<div></div>');
+      left.appendChild(el('<div style="font-weight:600">' + esc(m.question) + "</div>"));
+      left.appendChild(el(
+        '<div class="mastery-row"><span class="muted">熟練度</span>' + masteryDots(m.review_stage) +
+        '<span class="muted">下次複習：' + esc(m.next_review_date) + "</span></div>"
+      ));
+      header.appendChild(left);
+      header.appendChild(el('<span class="chevron">▸</span>'));
+      card.appendChild(header);
+      if (isExpanded) {
+        var body = el('<div class="card-body"></div>');
+        if (m.passage_context) body.appendChild(el('<div class="muted" style="margin-bottom:0.4rem">' + esc(m.passage_context) + "</div>"));
+        var form = el('<div></div>');
+        (m.options || []).forEach(function (opt, i) {
+          var tag = i === m.correct_index ? " (正確答案)" : (opt === m.wrong_answer ? " (你的答案)" : "");
+          form.appendChild(el('<div class="quiz-opt"><span>' + esc(opt) + esc(tag) + "</span></div>"));
+        });
+        body.appendChild(form);
+        if (m.key_reasoning) body.appendChild(el('<div class="quiz-result correct" style="margin-top:0.5rem">' + esc(m.key_reasoning) + "</div>"));
+        card.appendChild(body);
+      }
+      wrap.appendChild(card);
+    });
+    return wrap;
+  }
+
+  function computeReviewQueue(today) {
+    var due = [];
+    vocabBank.forEach(function (v) { if (v.next_review_date <= today) due.push({ type: "vocab", item: v }); });
+    mistakeBank.forEach(function (m) { if (m.next_review_date <= today) due.push({ type: "mistake", item: m }); });
+    // Primary key: due date (earlier/more overdue first). Secondary key,
+    // on a date tie: mistakes before vocab. A same-day-due mistake and a
+    // freshly-ingested vocab word land on the exact same next_review_date
+    // very often (both get scheduled "+1 day" from today), and with a
+    // module1 day introducing 10 new words at once, vocab alone can fill
+    // the session's display cap and push already-wrong mistakes out of
+    // view entirely -- exactly what a review queue should avoid.
+    due.sort(function (a, b) {
+      if (a.item.next_review_date !== b.item.next_review_date) {
+        return a.item.next_review_date < b.item.next_review_date ? -1 : 1;
+      }
+      if (a.type !== b.type) return a.type === "mistake" ? -1 : 1;
+      return 0;
+    });
+    return due;
+  }
+
+  function renderReviewSection() {
+    var due = reviewQueueSnapshot;
+    var limit = timeMode === "30" ? 5 : 10;
+    var shown = due.slice(0, limit);
+
+    var sec = el('<section><h2>今日到期複習 <span class="pill">' + due.length + ' 項</span></h2></section>');
+    if (shown.length === 0) {
+      sec.appendChild(el('<div class="empty">目前沒有到期的複習項目。</div>'));
+      return sec;
+    }
+    shown.forEach(function (d) {
+      sec.appendChild(d.type === "vocab" ? renderVocabReviewCard(d.item) : renderMistakeReviewCard(d.item));
+    });
+    return sec;
+  }
+
+  function renderVocabReviewCard(item) {
+    var key = "revv:" + item.word;
+    var st = answerState[key] || {};
+    var card = el('<div class="card"></div>');
+    card.appendChild(el('<h3>' + esc(item.word) + '<span class="pill">單字複習</span></h3>'));
+    if (!st.revealed) {
+      card.appendChild(el('<button data-action="reveal-vocab" data-key="' + key + '">顯示答案</button>'));
+    } else {
+      var back = el('<div class="flip-back"></div>');
+      back.appendChild(el('<div>' + esc(item.core_meaning) + '</div>'));
+      var collocWrap = el('<div style="margin-top:0.3rem"></div>');
+      (item.collocations || []).forEach(function (c) { collocWrap.appendChild(el('<span class="tag-collocation">' + esc(c) + "</span>")); });
+      back.appendChild(collocWrap);
+      if (!st.graded) {
+        var row = el('<div class="actions-row"></div>');
+        row.appendChild(el('<button class="good" data-action="grade-vocab" data-key="' + key + '" data-word="' + esc(item.word) + '" data-correct="1">記得</button>'));
+        row.appendChild(el('<button class="bad" data-action="grade-vocab" data-key="' + key + '" data-word="' + esc(item.word) + '" data-correct="0">不記得</button>'));
+        back.appendChild(row);
+      } else {
+        back.appendChild(el('<div class="quiz-result ' + (st.correct ? "correct" : "wrong") + '">已記錄，下次複習：' + item.next_review_date + "</div>"));
+      }
+      card.appendChild(back);
+    }
+    return card;
+  }
+
+  function renderMistakeReviewCard(item) {
+    var key = "revm:" + item.id;
+    return renderQuizCard({
+      key: key,
+      question: item.question,
+      passage: item.passage_context,
+      options: item.options,
+      correctIndex: item.correct_index,
+      explanation: item.key_reasoning,
+      label: "錯題複習",
+      onGraded: function (correct) {
+        applySRS(item, correct, todayStr());
+        saveMistakes();
+      },
+    });
+  }
+
+  function renderMainSection() {
+    var sec = el('<section><h2>今日主線任務</h2></section>');
+    if (contentLoadError === "missing") {
+      sec.appendChild(el('<div class="banner info">尚未產生今天（' + todayStr() + '）的內容。請在有網路的環境執行 ' +
+        "<code>python3 scripts/generate_daily_content.py</code> 進行批次產生。</div>"));
+      return sec;
+    }
+    if (contentLoadError === "network") {
+      sec.appendChild(el('<div class="banner error">讀取今日內容時發生錯誤，請重新整理頁面。</div>'));
+      return sec;
+    }
+    if (!todayContent) {
+      sec.appendChild(el('<div class="empty">載入中...</div>'));
+      return sec;
+    }
+
+    var module = todayContent.primary_module;
+    sec.appendChild(el('<div class="muted">' + esc(todayContent.weekday) + ' · ' + moduleLabel(module) + "</div>"));
+    if (todayContent.notes) sec.appendChild(el('<div class="banner info">' + esc(todayContent.notes) + "</div>"));
+
+    if (module === "module1") {
+      var vitems = sliceForTime(todayContent.vocab_items || []);
+      var vKeys = [];
+      vitems.forEach(function (v) { (v.part5_questions || []).forEach(function (_, i) { vKeys.push("v:" + v.word + ":" + i); }); });
+      var pv = renderProgressLine(countDone(vKeys), vKeys.length);
+      if (pv) sec.appendChild(pv);
+      vitems.forEach(function (v) { sec.appendChild(renderVocabCard(v)); });
+    } else if (module === "module3") {
+      var gitems = sliceForTime(todayContent.grammar_items || []);
+      var gKeys = gitems.map(function (_, i) { return "g:" + todayStr() + ":" + i; });
+      var pg = renderProgressLine(countDone(gKeys), gKeys.length);
+      if (pg) sec.appendChild(pg);
+      gitems.forEach(function (g, i) { sec.appendChild(renderGrammarCard(g, i)); });
+    } else if (module === "module2") {
+      var passage = todayContent.reading_passage;
+      if (passage) {
+        var rKeys = (passage.comprehension_questions || []).map(function (_, i) { return "r:" + todayStr() + ":" + i; });
+        var pr = renderProgressLine(countDone(rKeys), rKeys.length);
+        if (pr) sec.appendChild(pr);
+      }
+      sec.appendChild(renderReadingCard(passage));
+    } else if (module === "module5") {
+      sec.appendChild(renderWeeklySummary());
+    }
+    return sec;
+  }
+
+  function sliceForTime(arr) {
+    if (timeMode !== "30") return arr;
+    return arr.slice(0, Math.max(1, Math.ceil(arr.length / 2)));
+  }
+
+  function moduleLabel(m) {
+    return { module1: "模組一：字根單字", module2: "模組二：窄式閱讀/聽力", module3: "模組三：文法解題", module5: "模組五：週複習" }[m] || m;
+  }
+
+  // How many of the given quiz-answer keys have already been submitted.
+  // Used to drive both the "今日 X/Y" progress line and each vocab card's
+  // done/pending status pill.
+  function countDone(keys) {
+    var n = 0;
+    keys.forEach(function (k) { if (answerState[k] && answerState[k].submitted) n++; });
+    return n;
+  }
+  function renderProgressLine(done, total) {
+    if (!total) return null;
+    var pct = Math.round((done / total) * 100);
+    return el(
+      '<div class="progress-line" style="margin:0.4rem 0 0.9rem">' +
+      '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="progress-count">今日 ' + done + '/' + total + "</div></div>"
+    );
+  }
+
+  function renderVocabCard(v) {
+    var qKeys = (v.part5_questions || []).map(function (_, i) { return "v:" + v.word + ":" + i; });
+    var done = countDone(qKeys);
+    var total = qKeys.length;
+    var isDone = total > 0 && done === total;
+    var isExpanded = !!expandedCards[v.word];
+
+    var card = el('<div class="card collapsible-card' + (isExpanded ? " expanded" : "") + '"></div>');
+    var header = el('<div class="card-header" data-action="toggle-vocab-card" data-word="' + esc(v.word) + '"></div>');
+    header.appendChild(el('<h3 style="margin:0">' + esc(v.word) + "</h3>"));
+    var right = el('<div style="display:flex;align-items:center;gap:0.4rem"></div>');
+    right.appendChild(el('<span class="status-pill ' + (isDone ? "done" : "pending") + '">' +
+      (isDone ? "✓ 已完成" : done + "/" + total) + "</span>"));
+    right.appendChild(el('<span class="chevron">▸</span>'));
+    header.appendChild(right);
+    card.appendChild(header);
+
+    if (isExpanded) {
+      var body = el('<div class="card-body"></div>');
+      body.appendChild(el('<div class="muted">' + esc(v.root_analysis) + "</div>"));
+      body.appendChild(el('<div style="margin-top:0.4rem">' + esc(v.core_meaning) + "</div>"));
+      var collocWrap = el('<div style="margin-top:0.3rem"></div>');
+      (v.collocations || []).forEach(function (c) { collocWrap.appendChild(el('<span class="tag-collocation">' + esc(c) + "</span>")); });
+      body.appendChild(collocWrap);
+      (v.example_sentences || []).forEach(function (s) { body.appendChild(el('<div class="example">' + esc(s) + "</div>")); });
+      var quizWrap = el('<div class="quiz"></div>');
+      (v.part5_questions || []).forEach(function (q, i) {
+        quizWrap.appendChild(renderQuizCard({
+          key: "v:" + v.word + ":" + i,
+          question: q.question,
+          options: q.options,
+          correctIndex: q.correct_index,
+          explanation: q.explanation,
+          inline: true,
+          onGraded: function (correct, selectedIdx) {
+            if (!correct) {
+              addMistake({
+                id: "v-" + v.word + "-" + i,
+                question: q.question,
+                options: q.options,
+                correct_index: q.correct_index,
+                wrong_answer: q.options[selectedIdx],
+                correct_answer: q.options[q.correct_index],
+                key_reasoning: q.explanation,
+                source: "module1",
+              }, todayStr());
+            }
+            // Auto-collapse once both questions for this word are answered.
+            if (countDone(qKeys) === total) expandedCards[v.word] = false;
+          },
+        }));
+      });
+      body.appendChild(quizWrap);
+      card.appendChild(body);
+    }
+    return card;
+  }
+
+  function renderGrammarCard(g, i) {
+    return renderQuizCard({
+      key: "g:" + todayStr() + ":" + i,
+      question: g.question,
+      passage: g.passage_context,
+      options: g.options,
+      correctIndex: g.correct_index,
+      explanation: g.key_reasoning,
+      onGraded: function (correct, selectedIdx) {
+        if (!correct) {
+          addMistake({
+            id: "g-" + todayStr() + "-" + i,
+            question: g.question,
+            options: g.options,
+            correct_index: g.correct_index,
+            wrong_answer: g.options[selectedIdx],
+            correct_answer: g.options[g.correct_index],
+            key_reasoning: g.key_reasoning,
+            source: "module3",
+          }, todayStr());
+        }
+      },
+    });
+  }
+
+  function renderReadingCard(passage) {
+    var card = el('<div class="card"></div>');
+    if (!passage) { card.appendChild(el('<div class="empty">今天沒有閱讀內容。</div>')); return card; }
+    card.appendChild(el("<h3>" + esc(passage.title) + "</h3>"));
+    card.appendChild(el('<div style="white-space:pre-wrap">' + esc(passage.passage_text) + "</div>"));
+    var details = el("<details style='margin-top:0.6rem'><summary>聽力逐字稿</summary></details>");
+    details.appendChild(el('<div class="muted" style="white-space:pre-wrap;margin-top:0.4rem">' + esc(passage.listening_script) + "</div>"));
+    card.appendChild(details);
+    var quizWrap = el('<div class="quiz"></div>');
+    (passage.comprehension_questions || []).forEach(function (q, i) {
+      quizWrap.appendChild(renderQuizCard({
+        key: "r:" + todayStr() + ":" + i,
+        question: q.question,
+        options: q.options,
+        correctIndex: q.correct_index,
+        inline: true,
+        onGraded: function (correct, selectedIdx) {
+          if (!correct) {
+            addMistake({
+              id: "r-" + todayStr() + "-" + i,
+              question: q.question,
+              options: q.options,
+              correct_index: q.correct_index,
+              wrong_answer: q.options[selectedIdx],
+              correct_answer: q.options[q.correct_index],
+              key_reasoning: "來自窄式閱讀理解題，請對照原文段落。",
+              source: "module2",
+            }, todayStr());
+          }
+        },
+      }));
+    });
+    card.appendChild(quizWrap);
+    card.appendChild(renderDifficultyFeedback());
+    return card;
+  }
+
+  function renderDifficultyFeedback() {
+    var today = todayStr();
+    var already = settings.last_difficulty_feedback && settings.last_difficulty_feedback.date === today;
+    var wrap = el('<div class="card" style="margin-top:0.8rem"></div>');
+    wrap.appendChild(el("<h3>這篇難度合適嗎？</h3>"));
+    if (already) {
+      wrap.appendChild(el('<div class="muted">已回饋：' + feedbackLabel(settings.last_difficulty_feedback.feedback) + "，將於下次批次產生時套用。</div>"));
+      return wrap;
+    }
+    var row = el('<div class="actions-row"></div>');
+    ["too_hard", "just_right", "too_easy"].forEach(function (f) {
+      row.appendChild(el('<button data-action="difficulty-feedback" data-value="' + f + '">' + feedbackLabel(f) + "</button>"));
+    });
+    wrap.appendChild(row);
+    return wrap;
+  }
+  function feedbackLabel(f) { return { too_hard: "太難", just_right: "剛好", too_easy: "太簡單" }[f] || f; }
+
+  function renderWeeklySummary() {
+    var wk = startOfWeekStr(todayStr());
+    var wordsThisWeek = vocabBank.filter(function (v) { return v.added_date >= wk; }).length;
+    var mistakesThisWeek = mistakeBank.filter(function (m) { return m.added_date >= wk; }).length;
+    var wrap = el("<div></div>");
+    wrap.appendChild(el(
+      '<div class="stat-row">' +
+      '<div class="stat"><div class="n">' + wordsThisWeek + '</div><div class="l">本週新單字</div></div>' +
+      '<div class="stat"><div class="n">' + mistakesThisWeek + '</div><div class="l">本週新錯題</div></div>' +
+      '<div class="stat"><div class="n">' + vocabBank.length + '</div><div class="l">累積單字庫</div></div>' +
+      "</div>"
+    ));
+    wrap.appendChild(el('<div class="empty" style="margin-top:0.8rem">本週複習日：無新內容。請完成上方「今日到期複習」區塊，將本週所有單字與錯題複習一遍。</div>'));
+    return wrap;
+  }
+
+  // Generic MCQ card. `inline` reduces the outer heading (used when nested
+  // under a vocab/reading card that already has its own <h3>).
+  function renderQuizCard(cfg) {
+    var st = answerState[cfg.key] || {};
+    var card = el(cfg.inline ? "<div></div>" : '<div class="card"></div>');
+    if (cfg.label) card.appendChild(el('<div class="pill">' + cfg.label + "</div>"));
+    if (cfg.passage) card.appendChild(el('<div class="muted" style="margin-bottom:0.4rem">' + esc(cfg.passage) + "</div>"));
+    card.appendChild(el('<div class="quiz-q">' + esc(cfg.question) + "</div>"));
+    var form = el('<div></div>');
+    (cfg.options || []).forEach(function (opt, i) {
+      var checked = st.selected === i ? " checked" : "";
+      var disabled = st.submitted ? " disabled" : "";
+      form.appendChild(el(
+        '<label class="quiz-opt"><input type="radio" name="' + cfg.key + '" value="' + i + '"' + checked + disabled +
+        ' data-action="select-option" data-key="' + cfg.key + '"><span>' + esc(opt) + "</span></label>"
+      ));
+    });
+    card.appendChild(form);
+    if (!st.submitted) {
+      var btn = el('<button data-action="submit-quiz" data-key="' + cfg.key + '"' + (st.selected == null ? " disabled" : "") + ">確認答案</button>");
+      card.appendChild(btn);
+      quizCallbacks[cfg.key] = cfg;
+    } else {
+      var correct = st.selected === cfg.correctIndex;
+      var result = el('<div class="quiz-result ' + (correct ? "correct" : "wrong") + '">' +
+        (correct ? "答對了！" : "答錯了，正確答案：" + esc(cfg.options[cfg.correctIndex])) +
+        (cfg.explanation ? "<div style='margin-top:0.3rem'>" + esc(cfg.explanation) + "</div>" : "") +
+        "</div>");
+      card.appendChild(result);
+    }
+    return card;
+  }
+  var quizCallbacks = {};
+
+  // Preset difficulty bands the batch script's parse_baseline_range() can
+  // read directly. If the stored value doesn't match any preset (e.g. a
+  // difficulty-feedback shift landed on an odd range), it's added as an
+  // extra selected option so the real value is never silently misrepresented.
+  var DIFFICULTY_PRESETS = ["TOEIC 300-450", "TOEIC 400-550", "TOEIC 500-650", "TOEIC 600-750", "TOEIC 700-850", "TOEIC 800-950"];
+
+  function renderSettingsTab() {
+    var wrap = el('<div></div>');
+
+    var formCard = el('<div class="card"></div>');
+    formCard.appendChild(el("<h3>難度與提醒設定</h3>"));
+
+    var current = settings.difficulty_baseline || DIFFICULTY_PRESETS[2];
+    var options = DIFFICULTY_PRESETS.slice();
+    if (options.indexOf(current) === -1) options.unshift(current);
+    var diffRow = el('<div class="field-row"><label for="settingsDifficultySelect">難度基準（套用到下次批次產生的模組二／後續內容）</label></div>');
+    var diffSelect = el('<select id="settingsDifficultySelect"></select>');
+    options.forEach(function (opt) {
+      diffSelect.appendChild(el('<option value="' + esc(opt) + '"' + (opt === current ? " selected" : "") + '>' + esc(opt) + "</option>"));
+    });
+    diffRow.appendChild(diffSelect);
+    formCard.appendChild(diffRow);
+
+    var thresholdRow = el('<div class="field-row"><label for="settingsStockThreshold">內容庫存低於幾天時顯示提醒</label></div>');
+    thresholdRow.appendChild(el('<input type="number" id="settingsStockThreshold" min="1" max="30" value="' +
+      esc(settings.stock_warning_threshold != null ? settings.stock_warning_threshold : 7) + '">'));
+    formCard.appendChild(thresholdRow);
+
+    formCard.appendChild(el('<button class="primary" data-action="save-settings-panel">儲存設定</button>'));
+    formCard.appendChild(el(
+      '<div class="muted" style="margin-top:0.6rem">' +
+      "難度基準會在下次執行 <code>generate_daily_content.py</code> 時套用。App 只在本機瀏覽器儲存這份設定——" +
+      "若要讓批次腳本讀到你剛剛改的值，請用下方「匯出目前進度」，並用匯出的 settings.json 覆蓋 " +
+      "<code>toeic-system/data/settings.json</code>。內容庫存提醒天數則會立即套用到這個瀏覽器。</div>"
+    ));
+    wrap.appendChild(formCard);
+
+    var infoCard = el('<div class="card"></div>');
+    infoCard.appendChild(el("<h3>系統資訊</h3>"));
+    var info = el('<div class="info-list"></div>');
+    info.appendChild(el('<div>目前難度基準：' + esc(settings.difficulty_baseline || "（未設定）") + "</div>"));
+    info.appendChild(el('<div>內容庫存剩餘：' + (stockRemainingDays == null ? "偵測中..." : stockRemainingDays + " 天") + "</div>"));
+    info.appendChild(el('<div>上次批次產生時間：' + esc(settings.last_batch_generated_at || "尚未執行過") + "</div>"));
+    info.appendChild(el('<div>內容已產生至：' + esc(settings.last_batch_generated_through || "-") + "</div>"));
+    infoCard.appendChild(info);
+    wrap.appendChild(infoCard);
+
+    var sec = el('<section><h2>跨裝置同步</h2></section>');
+    var card = el('<div class="card"></div>');
+    card.appendChild(el('<div class="muted">電腦與 iPhone 的資料各自獨立儲存。用「匯出」下載目前進度，再到另一台裝置用「匯入」載入。</div>'));
+    var row = el('<div class="actions-row"></div>');
+    row.appendChild(el('<button class="primary" data-action="export-all">匯出目前進度</button>'));
+    card.appendChild(row);
+    var importRow = el('<div class="actions-row file-import"></div>');
+    importRow.appendChild(el('<label class="muted">匯入：<br><input type="file" id="importInput" accept=".json" multiple></label>'));
+    card.appendChild(importRow);
+    sec.appendChild(card);
+    wrap.appendChild(sec);
+
+    return wrap;
+  }
+
+  // ---------------------------------------------------------------------
+  // Export / Import
+  // ---------------------------------------------------------------------
+  function downloadJSON(filename, data) {
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function exportAll() {
+    downloadJSON("vocab-bank.json", vocabBank);
+    setTimeout(function () { downloadJSON("mistake-bank.json", mistakeBank); }, 350);
+    setTimeout(function () { downloadJSON("settings.json", settings); }, 700);
+  }
+  async function importFiles(fileList) {
+    for (var i = 0; i < fileList.length; i++) {
+      var file = fileList[i];
+      try {
+        var text = await file.text();
+        var data = JSON.parse(text);
+        if (file.name.indexOf("vocab") !== -1 || (Array.isArray(data) && data[0] && "word" in data[0])) {
+          vocabBank = data; saveVocab();
+        } else if (file.name.indexOf("mistake") !== -1 || (Array.isArray(data) && data[0] && "question" in data[0])) {
+          mistakeBank = data; saveMistakes();
+        } else if (file.name.indexOf("settings") !== -1 || (!Array.isArray(data) && typeof data === "object")) {
+          settings = data; saveSettings();
+        }
+      } catch (e) { alert("匯入失敗：" + file.name); }
+    }
+    reviewQueueSnapshot = computeReviewQueue(todayStr());
+    render();
+  }
+
+  // ---------------------------------------------------------------------
+  // Event delegation
+  // ---------------------------------------------------------------------
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("[data-action]");
+    if (!t) {
+      if (ev.target.closest("#timeToggle button")) return;
+      return;
+    }
+    var action = t.getAttribute("data-action");
+    var key = t.getAttribute("data-key");
+
+    if (action === "reveal-vocab") {
+      answerState[key] = Object.assign({}, answerState[key], { revealed: true });
+      render();
+    } else if (action === "grade-vocab") {
+      var word = t.getAttribute("data-word");
+      var correct = t.getAttribute("data-correct") === "1";
+      var item = vocabBank.find(function (v) { return v.word === word; });
+      if (item) { applySRS(item, correct, todayStr()); saveVocab(); }
+      answerState[key] = Object.assign({}, answerState[key], { graded: true, correct: correct });
+      recordActivity(todayStr());
+      render();
+    } else if (action === "select-option") {
+      answerState[key] = Object.assign({}, answerState[key], { selected: parseInt(t.value, 10) });
+      render();
+    } else if (action === "submit-quiz") {
+      var cfg = quizCallbacks[key];
+      var st = answerState[key] || {};
+      if (st.selected == null || !cfg) return;
+      var isCorrect = st.selected === cfg.correctIndex;
+      answerState[key] = Object.assign({}, st, { submitted: true });
+      if (cfg.onGraded) cfg.onGraded(isCorrect, st.selected);
+      recordActivity(todayStr());
+      render();
+    } else if (action === "difficulty-feedback") {
+      settings.last_difficulty_feedback = { date: todayStr(), feedback: t.getAttribute("data-value") };
+      saveSettings();
+      render();
+    } else if (action === "export-all") {
+      exportAll();
+    } else if (action === "switch-tab") {
+      activeTab = t.getAttribute("data-tab");
+      render();
+    } else if (action === "toggle-vocab-card") {
+      var w = t.getAttribute("data-word");
+      expandedCards[w] = !expandedCards[w];
+      render();
+    } else if (action === "toggle-mistake-card") {
+      var mid = t.getAttribute("data-id");
+      expandedMistakes[mid] = !expandedMistakes[mid];
+      render();
+    } else if (action === "save-settings-panel") {
+      var diffSel = document.getElementById("settingsDifficultySelect");
+      var threshInput = document.getElementById("settingsStockThreshold");
+      if (diffSel) settings.difficulty_baseline = diffSel.value;
+      if (threshInput) {
+        var n = parseInt(threshInput.value, 10);
+        settings.stock_warning_threshold = isNaN(n) ? 7 : Math.max(1, Math.min(30, n));
+      }
+      saveSettings();
+      render();
+    }
+  });
+
+  document.addEventListener("input", function (ev) {
+    if (ev.target.id === "vocabSearchInput") {
+      vocabSearch = ev.target.value;
+      pendingFocus = { id: "vocabSearchInput", pos: ev.target.selectionStart };
+      render();
+    } else if (ev.target.id === "mistakeSearchInput") {
+      mistakeSearch = ev.target.value;
+      pendingFocus = { id: "mistakeSearchInput", pos: ev.target.selectionStart };
+      render();
+    }
+  });
+
+  document.addEventListener("change", function (ev) {
+    if (ev.target.id === "timeToggle" || ev.target.closest("#timeToggle")) return;
+    if (ev.target.id === "importInput" && ev.target.files.length) {
+      importFiles(ev.target.files);
+    } else if (ev.target.id === "vocabSortSelect") {
+      vocabSort = ev.target.value;
+      render();
+    } else if (ev.target.id === "mistakeSortSelect") {
+      mistakeSort = ev.target.value;
+      render();
+    }
+  });
+  document.addEventListener("click", function (ev) {
+    var timeBtn = ev.target.closest("#timeToggle button");
+    if (timeBtn) {
+      timeMode = timeBtn.getAttribute("data-time");
+      localStorage.setItem(LS_TIME_MODE, timeMode);
+      render();
+    }
+  });
+
+  // ---------------------------------------------------------------------
+  // Init
+  // ---------------------------------------------------------------------
+  async function init() {
+    if (location.protocol === "file:") {
+      contentLoadError = "file-protocol";
+      render();
+      return;
+    }
+    await seedFromDataFiles();
+    activityDates = loadLocal(LS_ACTIVITY, []);
+
+    var today = todayStr();
+    try {
+      todayContent = await fetchJSON("content/" + today + ".json");
+      if (todayContent.primary_module === "module1") ingestVocabItems(todayContent.vocab_items || [], today);
+    } catch (e) {
+      contentLoadError = e.message === "HTTP 404" ? "missing" : "network";
+    }
+    reviewQueueSnapshot = computeReviewQueue(today);
+    activeTab = reviewQueueSnapshot.length > 0 ? "review" : "today";
+    render();
+
+    stockRemainingDays = await probeStock(today, 60);
+    render();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(function () {});
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

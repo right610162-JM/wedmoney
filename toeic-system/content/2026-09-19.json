@@ -1,0 +1,130 @@
+{
+  "date": "2026-09-19",
+  "weekday": "星期六",
+  "primary_module": "module3",
+  "vocab_items": [],
+  "grammar_items": [
+    {
+      "question": "Mock grammar question 0",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 1",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 2",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 3",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 4",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 5",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 6",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 7",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 8",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    },
+    {
+      "question": "Mock grammar question 9",
+      "passage_context": "",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "[mock] 判定關鍵詞"
+    }
+  ],
+  "reading_passage": null,
+  "notes": "加碼複習：可依自身聽力/文法弱項調整練習量"
+}

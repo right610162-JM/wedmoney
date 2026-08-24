@@ -1,0 +1,190 @@
+{
+  "date": "2026-08-27",
+  "weekday": "星期四",
+  "primary_module": "module3",
+  "vocab_items": [],
+  "grammar_items": [
+    {
+      "question": "The committee will announce ______ final decision by the end of this week.",
+      "passage_context": "",
+      "options": [
+        "it's",
+        "its",
+        "their",
+        "it"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "committee 為單數集合名詞，所有格須用 its，而非 it's（it is 的縮寫）。"
+    },
+    {
+      "question": "Very ______ companies in this industry can match our production capacity.",
+      "passage_context": "",
+      "options": [
+        "few",
+        "a few",
+        "little",
+        "much"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "companies 為複數可數名詞，且語意強調「幾乎沒有」，須用 few（很少的），而非 a few（有一些）。"
+    },
+    {
+      "question": "The new remote work policy applies to ______ employee, regardless of department.",
+      "passage_context": "",
+      "options": [
+        "every",
+        "all",
+        "most",
+        "many"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "every 後接單數可數名詞 employee，符合句意「每一位員工」。"
+    },
+    {
+      "question": "The revised report should have been submitted ______ Friday, but it was delayed.",
+      "passage_context": "",
+      "options": [
+        "by",
+        "until",
+        "since",
+        "for"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "by + 時間點 表示「在……之前」的截止期限，符合語意。"
+    },
+    {
+      "question": "The client, ______ office is located downtown, requested an in-person meeting.",
+      "passage_context": "",
+      "options": [
+        "who",
+        "whose",
+        "which",
+        "that"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "空格表示「客戶的辦公室」所有關係，須用所有格關係代名詞 whose。"
+    },
+    {
+      "question": "Sales figures for the third quarter were ______ higher than analysts had predicted.",
+      "passage_context": "",
+      "options": [
+        "significant",
+        "significantly",
+        "significance",
+        "signify"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "空格修飾比較級形容詞 higher，須用副詞 significantly（顯著地）。"
+    },
+    {
+      "question": "The two vendor proposals were compared ______ terms of cost and delivery time.",
+      "passage_context": "",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "by"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "in terms of 為固定片語，表示「就……方面而言」。"
+    },
+    {
+      "question": "Had the QA team tested the software more thoroughly, the bug ______ before the launch.",
+      "passage_context": "",
+      "options": [
+        "would be found",
+        "would have been found",
+        "will be found",
+        "was found"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "與過去事實相反的假設句，主要子句須用 would have been + 過去分詞（被動完成式）。"
+    },
+    {
+      "question": "The workshop, which lasted three full days, ______ extremely productive according to attendees.",
+      "passage_context": "",
+      "options": [
+        "was",
+        "were",
+        "are",
+        "be"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "主詞 the workshop 為單數，插入的非限定關係子句不影響主要動詞的單複數一致性，故用 was。"
+    },
+    {
+      "question": "The training materials are ______ available in both English and Mandarin.",
+      "passage_context": "",
+      "options": [
+        "current",
+        "currently",
+        "currency",
+        "currents"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "空格修飾形容詞 available，須用副詞 currently（目前）。"
+    },
+    {
+      "question": "The two departments ______ merge next quarter as part of the reorganization plan.",
+      "passage_context": "",
+      "options": [
+        "is going to",
+        "are going to",
+        "was going to",
+        "has going to"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "主詞 the two departments 為複數，須搭配複數 be 動詞 are。"
+    },
+    {
+      "question": "The supplier agreed to lower the price ______ we placed an order of at least 500 units.",
+      "passage_context": "",
+      "options": [
+        "provided that",
+        "in case",
+        "even though",
+        "as though"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "provided that 表示「條件是……」，符合語意（降價的前提是訂購至少500件）。"
+    },
+    {
+      "question": "Choose the best word for blank (13).",
+      "passage_context": "To: All Staff\nFrom: Human Resources\nSubject: Updated Attendance Policy\n\nStarting next month, all employees ______(13) required to log their working hours using the new digital system. This change is intended to improve accuracy and ______(14) the payroll process. Employees who have questions about the new system should contact HR ______(15) the end of this week.",
+      "options": [
+        "is",
+        "are",
+        "was",
+        "being"
+      ],
+      "correct_index": 1,
+      "key_reasoning": "主詞 all employees 為複數，須搭配複數 be 動詞 are。"
+    },
+    {
+      "question": "Choose the best word for blank (14).",
+      "passage_context": "To: All Staff\nFrom: Human Resources\nSubject: Updated Attendance Policy\n\nStarting next month, all employees ______(13) required to log their working hours using the new digital system. This change is intended to improve accuracy and ______(14) the payroll process. Employees who have questions about the new system should contact HR ______(15) the end of this week.",
+      "options": [
+        "simplify",
+        "simplified",
+        "simplifying",
+        "simplicity"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "and 連接兩個對等的不定詞動詞 improve 與 simplify，須用原形動詞。"
+    },
+    {
+      "question": "Choose the best word for blank (15).",
+      "passage_context": "To: All Staff\nFrom: Human Resources\nSubject: Updated Attendance Policy\n\nStarting next month, all employees ______(13) required to log their working hours using the new digital system. This change is intended to improve accuracy and ______(14) the payroll process. Employees who have questions about the new system should contact HR ______(15) the end of this week.",
+      "options": [
+        "by",
+        "until",
+        "since",
+        "during"
+      ],
+      "correct_index": 0,
+      "key_reasoning": "by + 時間點 表示「在……之前」，符合「本週五之前聯繫HR」的語意。"
+    }
+  ],
+  "reading_passage": null,
+  "notes": ""
+}
