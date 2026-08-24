@@ -1,0 +1,4 @@
+{
+  "_comment": "Derived cache only. Source of truth is review_stage/next_review_date fields inside vocab-bank.json and mistake-bank.json; the app rebuilds this list from those two files on every load rather than trusting a possibly-stale copy. Kept as its own file so 'today's due queue' can be exported/inspected on its own and to match the spec's file layout.",
+  "items": []
+}

@@ -1,0 +1,9 @@
+{
+  "difficulty_baseline": "TOEIC 500-650",
+  "last_difficulty_feedback": null,
+  "content_stock_days": 30,
+  "stock_warning_threshold": 7,
+  "last_batch_generated_at": null,
+  "last_batch_generated_through": null,
+  "module_scope": ["module1", "module2", "module3", "module5"]
+}
