@@ -127,6 +127,46 @@
   .time-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
   .time-toggle button { border: none; border-radius: 0; margin: 0; }
   .time-toggle button.active { background: var(--accent); color: #06121f; font-weight: 600; }
+  .top-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 0; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .top-controls .label { font-size: 0.88rem; color: var(--text-dim); }
+  .tabbar {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding: 0.3rem 0 0.7rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 4.2rem;
+    background: var(--bg);
+    z-index: 4;
+  }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.4rem 0.7rem;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--border); font-weight: 600; }
+  .tab-badge {
+    display: inline-block;
+    min-width: 1.1rem;
+    padding: 0 0.3rem;
+    margin-left: 0.3rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #06121f;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -167,6 +207,12 @@
   var stockRemainingDays = null;
   var timeMode = localStorage.getItem(LS_TIME_MODE) || "60";
   var answerState = {}; // key -> { selected, submitted }
+  // Which tab panel is showing. Set once in init() -- defaults to "review"
+  // when there are due items so today's session still opens on review first
+  // (matching the spec's "複習永遠排在最前面"), else "today". Not persisted
+  // across reloads on purpose: the due-first default should win again every
+  // time the app is opened on a new day, not whatever tab was last open.
+  var activeTab = "today";
   // Snapshot of today's due items, computed once per page load. Grading an
   // item mutates its next_review_date to the future, which would otherwise
   // make it vanish from a live-filtered list before the user sees the
@@ -336,20 +382,63 @@
       ));
     }
 
-    app.appendChild(renderTimeToggle());
-    app.appendChild(renderReviewSection());
-    app.appendChild(renderMainSection());
-    app.appendChild(renderExportImport());
+    app.appendChild(renderTopControls());
+    app.appendChild(renderTabBar());
+
+    var panel = el('<div id="tabPanel"></div>');
+    if (activeTab === "today") panel.appendChild(renderMainSection());
+    else if (activeTab === "review") panel.appendChild(renderReviewSection());
+    else if (activeTab === "vocab") panel.appendChild(renderVocabBankTab());
+    else if (activeTab === "mistakes") panel.appendChild(renderMistakeBankTab());
+    else if (activeTab === "settings") panel.appendChild(renderExportImport());
+    app.appendChild(panel);
   }
 
-  function renderTimeToggle() {
-    var wrap = el('<section></section>');
+  // Global chrome shown above the tabs regardless of which tab is active --
+  // the 30/60-minute choice affects both today's content slicing (renderMainSection)
+  // and the review queue's per-session limit (renderReviewSection), so it lives
+  // here rather than inside either tab panel.
+  function renderTopControls() {
+    var wrap = el('<div class="top-controls"></div>');
+    wrap.appendChild(el('<span class="label">今天有多少時間？</span>'));
     wrap.appendChild(el(
-      '<h2>今天有多少時間？<span class="time-toggle" id="timeToggle">' +
+      '<span class="time-toggle" id="timeToggle">' +
       '<button data-time="30"' + (timeMode === "30" ? ' class="active"' : "") + '>30 分</button>' +
       '<button data-time="60"' + (timeMode === "60" ? ' class="active"' : "") + '>60 分</button>' +
-      "</span></h2>"
+      "</span>"
     ));
+    return wrap;
+  }
+
+  function renderTabBar() {
+    var dueCount = reviewQueueSnapshot.length;
+    var tabs = [
+      { id: "today", label: "今日" },
+      { id: "review", label: "複習", badge: dueCount > 0 ? dueCount : null },
+      { id: "vocab", label: "單字庫" },
+      { id: "mistakes", label: "錯題本" },
+      { id: "settings", label: "設定" },
+    ];
+    var nav = el('<nav class="tabbar"></nav>');
+    tabs.forEach(function (t) {
+      var btn = el('<button class="tab-btn' + (activeTab === t.id ? " active" : "") +
+        '" data-action="switch-tab" data-tab="' + t.id + '">' + t.label +
+        (t.badge ? '<span class="tab-badge">' + t.badge + "</span>" : "") + "</button>");
+      nav.appendChild(btn);
+    });
+    return nav;
+  }
+
+  // Stub panels -- built out in a later stage. Kept as real tabs now (rather
+  // than hiding the buttons) so the tab bar's final shape is testable today.
+  function renderVocabBankTab() {
+    var wrap = el('<div></div>');
+    wrap.appendChild(el('<div class="empty">單字庫瀏覽（搜尋、依熟練度排序）尚未實作，規劃於後續階段推出。目前累積 ' + vocabBank.length + ' 個單字。</div>'));
+    return wrap;
+  }
+  function renderMistakeBankTab() {
+    var wrap = el('<div></div>');
+    wrap.appendChild(el('<div class="empty">錯題本瀏覽尚未實作，規劃於後續階段推出。目前累積 ' + mistakeBank.length + ' 題錯題。</div>'));
     return wrap;
   }
 
@@ -724,6 +813,9 @@
       render();
     } else if (action === "export-all") {
       exportAll();
+    } else if (action === "switch-tab") {
+      activeTab = t.getAttribute("data-tab");
+      render();
     }
   });
 
@@ -761,6 +853,7 @@
       contentLoadError = e.message === "HTTP 404" ? "missing" : "network";
     }
     reviewQueueSnapshot = computeReviewQueue(today);
+    activeTab = reviewQueueSnapshot.length > 0 ? "review" : "today";
     render();
 
     stockRemainingDays = await probeStock(today, 60);
