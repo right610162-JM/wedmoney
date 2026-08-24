@@ -707,9 +707,19 @@
     var due = [];
     vocabBank.forEach(function (v) { if (v.next_review_date <= today) due.push({ type: "vocab", item: v }); });
     mistakeBank.forEach(function (m) { if (m.next_review_date <= today) due.push({ type: "mistake", item: m }); });
+    // Primary key: due date (earlier/more overdue first). Secondary key,
+    // on a date tie: mistakes before vocab. A same-day-due mistake and a
+    // freshly-ingested vocab word land on the exact same next_review_date
+    // very often (both get scheduled "+1 day" from today), and with a
+    // module1 day introducing 10 new words at once, vocab alone can fill
+    // the session's display cap and push already-wrong mistakes out of
+    // view entirely -- exactly what a review queue should avoid.
     due.sort(function (a, b) {
-      if (a.item.next_review_date === b.item.next_review_date) return 0;
-      return a.item.next_review_date < b.item.next_review_date ? -1 : 1;
+      if (a.item.next_review_date !== b.item.next_review_date) {
+        return a.item.next_review_date < b.item.next_review_date ? -1 : 1;
+      }
+      if (a.type !== b.type) return a.type === "mistake" ? -1 : 1;
+      return 0;
     });
     return due;
   }
