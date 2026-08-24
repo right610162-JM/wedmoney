@@ -5,49 +5,59 @@
   "vocab_items": [],
   "grammar_items": [],
   "reading_passage": {
-    "title": "[mock] Passage title",
-    "passage_text": "[mock] passage text.",
-    "listening_script": "[mock] listening script.",
+    "title": "New Supplier Onboarding Process",
+    "passage_text": "Riverstone Manufacturing has announced a revised onboarding process for new suppliers, effective September 1. Under the new system, all prospective suppliers must first complete an online qualification form that details their production capacity, quality certifications, and delivery capabilities. Once submitted, the procurement team will review the application within five business days and schedule a site visit if the supplier meets the initial criteria.\n\nDuring the site visit, a quality assurance representative will inspect the facility and verify that safety and environmental standards are being followed. Suppliers who pass this stage will then be asked to provide sample products for testing before a formal contract is issued.\n\nThe company introduced this more thorough process after several shipments last year failed to meet quality standards, resulting in costly production delays. According to the Director of Procurement, the additional steps are expected to reduce defect rates by at least 20 percent and strengthen long-term relationships with reliable partners.\n\nSuppliers interested in applying can find the qualification form on the company's website under the 'Partner With Us' section. Those who have questions about the process are encouraged to contact the procurement department directly.",
+    "listening_script": "Good afternoon, everyone. I want to update you on some changes to how we bring new suppliers on board here at Riverstone Manufacturing. Starting September first, every new supplier will need to fill out an online qualification form. This form covers things like production capacity, quality certifications, and delivery capabilities.\n\nOnce that form comes in, our procurement team will review it within five business days. If the supplier looks like a good fit, we'll schedule a site visit. During that visit, someone from quality assurance will check the facility to make sure safety and environmental standards are being met. If everything checks out, we'll ask for sample products to test before signing a formal contract.\n\nWe're making these changes because, honestly, we had some quality issues last year that caused expensive delays in production. Our Director of Procurement expects this new process to cut defect rates by at least twenty percent and help us build stronger relationships with the suppliers we trust. If you know any suppliers who might be interested, point them to the 'Partner With Us' page on our website, or have them reach out to procurement directly with any questions.",
     "comprehension_questions": [
       {
-        "question": "Mock Q0",
+        "question": "What is the main purpose of the passage?",
         "options": [
-          "A",
-          "B",
-          "C",
-          "D"
+          "To announce a new product line",
+          "To explain a revised supplier onboarding process",
+          "To report the company's annual earnings",
+          "To advertise a job opening in procurement"
         ],
-        "correct_index": 0
+        "correct_index": 1
       },
       {
-        "question": "Mock Q1",
+        "question": "According to the passage, what must suppliers complete first?",
         "options": [
-          "A",
-          "B",
-          "C",
-          "D"
+          "A site visit",
+          "A sample product test",
+          "An online qualification form",
+          "A formal contract"
         ],
-        "correct_index": 0
+        "correct_index": 2
       },
       {
-        "question": "Mock Q2",
+        "question": "How long does the procurement team take to review an application?",
         "options": [
-          "A",
-          "B",
-          "C",
-          "D"
+          "Two business days",
+          "Five business days",
+          "Ten business days",
+          "One month"
         ],
-        "correct_index": 0
+        "correct_index": 1
       },
       {
-        "question": "Mock Q3",
+        "question": "Why did the company introduce the new onboarding process?",
         "options": [
-          "A",
-          "B",
-          "C",
-          "D"
+          "To reduce hiring costs",
+          "To comply with a new government regulation",
+          "Because several shipments failed to meet quality standards",
+          "Because a competitor adopted a similar process"
         ],
-        "correct_index": 0
+        "correct_index": 2
+      },
+      {
+        "question": "What does the Director of Procurement expect the new process to achieve?",
+        "options": [
+          "Faster delivery times",
+          "A reduction in defect rates of at least 20 percent",
+          "Lower production costs by 20 percent",
+          "An increase in the number of suppliers"
+        ],
+        "correct_index": 1
       }
     ]
   },

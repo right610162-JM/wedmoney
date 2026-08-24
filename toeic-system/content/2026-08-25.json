@@ -4,382 +4,382 @@
   "primary_module": "module1",
   "vocab_items": [
     {
-      "word": "placeholder0",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "quota",
+      "root_analysis": "源自拉丁文 quota pars，意為「多少的部分」，quot 意為「多少」。引申為「分配給每個人或每個部門的固定數量」，即業績或進口配額。",
+      "core_meaning": "配額；定額（尤指業績目標）",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "sales quota",
+        "meet a quota",
+        "monthly quota"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "Each sales representative is expected to meet a monthly quota of 50 units.",
+        "The company raised its annual export quota after the trade agreement was signed."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "The sales team exceeded its quarterly ______ by nearly twenty percent.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "quota",
+            "quotas",
+            "quote",
+            "quoted"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "its quarterly ___ 為單數名詞片語，須用單數 quota；quote（引述、報價）語意不符。"
         },
         {
-          "question": "Mock Q1",
+          "question": "New employees are given three months before they are required to ______ the full sales quota.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "meet",
+            "meeting",
+            "met",
+            "meets"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "are required to 後須接動詞原形 meet（達成）。"
         }
       ]
     },
     {
-      "word": "placeholder1",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "surplus",
+      "root_analysis": "字首 sur-（在……之上、超過）+ plus（更多）。字面意思是「超過所需的量」，引申為「盈餘、過剩的庫存或資金」。",
+      "core_meaning": "盈餘；過剩的；剩餘物資",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "budget surplus",
+        "surplus inventory",
+        "trade surplus"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The company reported a budget surplus of $2 million at the end of the fiscal year.",
+        "The warehouse is offering discounts to clear its surplus inventory before the new stock arrives."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "Thanks to strong export sales, the country recorded a trade ______ for the third consecutive year.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "surplus",
+            "surpluses",
+            "surplused",
+            "surplusing"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "a trade ___ 為單數可數名詞片語，須用單數 surplus（盈餘）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "The finance department decided to reinvest the ______ funds into employee training programs.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "surplus",
+            "surplused",
+            "surplusing",
+            "surplusly"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "空格修飾名詞 funds，surplus 可直接作形容詞使用，意為「剩餘的」。"
         }
       ]
     },
     {
-      "word": "placeholder2",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "liaison",
+      "root_analysis": "源自法文 lier（連結、綁定），字面意思是「連結、聯繫」，職場中引申為「部門或組織間的聯絡窗口」。",
+      "core_meaning": "聯絡；聯絡人；溝通橋樑",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "act as a liaison",
+        "liaison officer",
+        "close liaison"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "She acts as the liaison between the marketing team and the overseas distributors.",
+        "The two departments maintain close liaison to avoid scheduling conflicts."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "The newly hired liaison ______ will coordinate communication between headquarters and the regional offices.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "office",
+            "officer",
+            "official",
+            "officiate"
           ],
-          "correct_index": 0,
-          "explanation": "[mock]"
+          "correct_index": 1,
+          "explanation": "liaison ___ 為複合名詞，須用 officer（人員）指擔任該職務的人。"
         },
         {
-          "question": "Mock Q1",
+          "question": "Please maintain close ______ with the shipping company to avoid delivery delays.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "liaison",
+            "liaise",
+            "liaising",
+            "liaised"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "maintain 後須接名詞作受詞，liaison（聯繫）為正確詞性；liaise 為動詞原形。"
         }
       ]
     },
     {
-      "word": "placeholder3",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "draft",
+      "root_analysis": "源自古英文 dragan（拉、繪製），與 draw（繪畫、拉）同源，原意是「拉出、繪出」，引申為「草擬文件的初步版本」。",
+      "core_meaning": "草稿；草擬",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "draft a proposal",
+        "first draft",
+        "revise the draft"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The legal team will draft a proposal for the new partnership agreement by Friday.",
+        "Please review the first draft and send your comments before the meeting."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "The marketing manager asked the intern to ______ a summary of the client's feedback.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "draft",
+            "drafted",
+            "drafting",
+            "drafts"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "asked ... to + 動詞原形，須用 draft（草擬）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "The ______ version of the contract still needs to be reviewed by the legal department.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "draft",
+            "drafted",
+            "drafting",
+            "drafter"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "空格修飾名詞 version，draft 可作形容詞使用，意為「草稿的」。"
         }
       ]
     },
     {
-      "word": "placeholder4",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "endorse",
+      "root_analysis": "字首 en-（使……）+ dorse（源自拉丁文 dorsum，意為「背部」）。原意是「在文件背面簽名」，即在票據背後簽署以示認可，引申為「公開支持、認可」。",
+      "core_meaning": "背書；公開支持、認可",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "endorse a product",
+        "fully endorse",
+        "endorse a policy"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The CEO publicly endorsed the new remote work policy during the town hall meeting.",
+        "Several celebrities have agreed to endorse the company's new product line."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "The board of directors voted to ______ the proposed merger with the overseas partner.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "endorse",
+            "endorsement",
+            "endorsed",
+            "endorsing"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "voted to 後須接動詞原形 endorse（認可、支持）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "The product received strong ______ from industry experts after its launch.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "endorse",
+            "endorsement",
+            "endorsed",
+            "endorsing"
           ],
-          "correct_index": 0,
-          "explanation": "[mock]"
+          "correct_index": 1,
+          "explanation": "receive 後須接名詞作受詞，須用 endorsement（背書、認可）。"
         }
       ]
     },
     {
-      "word": "placeholder5",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "feasible",
+      "root_analysis": "源自古法文 faisible，來自動詞 faire（做），字面意思是「可以被做到的」，即「可行的」。",
+      "core_meaning": "可行的；行得通的",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "technically feasible",
+        "a feasible solution",
+        "economically feasible"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The engineering team confirmed that the proposed design is technically feasible.",
+        "We need to find a feasible solution that fits within the current budget."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "Before approving the expansion plan, management wants to confirm that it is financially ______.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "feasible",
+            "feasibility",
+            "feasibly",
+            "feasibleness"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "be 動詞後須接形容詞作主詞補語，須用 feasible（可行的）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "The consultant conducted a ______ study to determine whether the new factory location was viable.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "feasible",
+            "feasibly",
+            "feasibility",
+            "feasibleness"
           ],
-          "correct_index": 0,
-          "explanation": "[mock]"
+          "correct_index": 2,
+          "explanation": "空格修飾名詞 study，須用名詞 feasibility 作複合名詞（可行性研究）。"
         }
       ]
     },
     {
-      "word": "placeholder6",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "outsource",
+      "root_analysis": "字首 out-（向外）+ source（來源）。字面意思是「從外部尋找資源」，引申為「將業務委外交由第三方處理」。",
+      "core_meaning": "外包；委外處理",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "outsource production",
+        "outsource to a vendor",
+        "outsourcing decision"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The company decided to outsource its customer service to a call center overseas.",
+        "Outsourcing production has helped reduce manufacturing costs by fifteen percent."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "Many small businesses ______ their accounting tasks to save on staffing costs.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "outsource",
+            "outsourced",
+            "outsourcing",
+            "outsources"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "主詞 Many small businesses 為複數，須用原形動詞 outsource（外包）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "The decision to ______ IT support was made after comparing costs with an in-house team.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "outsource",
+            "outsourcing",
+            "outsourced",
+            "outsourcer"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "to 後須接動詞原形 outsource。"
         }
       ]
     },
     {
-      "word": "placeholder7",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "milestone",
+      "root_analysis": "字面組合字：mile（英里）+ stone（石頭）。原指古代道路旁標示里程的石碑，引申為「專案或人生中的重要階段性成就」。",
+      "core_meaning": "里程碑；重要階段",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "reach a milestone",
+        "project milestone",
+        "key milestone"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The team celebrated after reaching the first major milestone of the project.",
+        "Each project milestone must be approved by the client before moving to the next phase."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "The company reached a significant ______ when it shipped its one millionth unit.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "milestone",
+            "milestones",
+            "milestoned",
+            "milestoning"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "a significant ___ 為單數可數名詞片語，須用單數 milestone。"
         },
         {
-          "question": "Mock Q1",
+          "question": "Project managers are required to report progress at each ______ throughout the development cycle.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "milestone",
+            "milestones",
+            "milestoned",
+            "milestoning"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "each 後須接單數名詞，故用 milestone。"
         }
       ]
     },
     {
-      "word": "placeholder8",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "discrepancy",
+      "root_analysis": "字首 dis-（分開、不一致）+ crep-（源自拉丁文 crepare，意為「發出聲響、破裂」）+ 字尾 -ancy（名詞化）。原意是「產生分歧的聲音」，引申為「數據或說法之間的不一致」。",
+      "core_meaning": "差異；不一致",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "a discrepancy in",
+        "resolve the discrepancy",
+        "report a discrepancy"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "The auditor found a discrepancy between the reported sales figures and the bank statements.",
+        "Please report any discrepancy in the inventory count to your supervisor immediately."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "The accountant noticed a ______ of nearly $5,000 between the two financial reports.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "discrepancy",
+            "discrepancies",
+            "discrepant",
+            "discrepantly"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "a ___ of 為單數名詞片語，須用單數 discrepancy（差異）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "Any ______ figures in the monthly report must be explained before submission.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "discrepancy",
+            "discrepancies",
+            "discrepant",
+            "discrepantly"
           ],
-          "correct_index": 0,
-          "explanation": "[mock]"
+          "correct_index": 2,
+          "explanation": "空格修飾名詞 figures，須用形容詞 discrepant（不一致的）。"
         }
       ]
     },
     {
-      "word": "placeholder9",
-      "root_analysis": "[mock] 字根字首說明",
-      "core_meaning": "[mock] 核心字義",
+      "word": "escalate",
+      "root_analysis": "源自拉丁文 scala（階梯），escalate 字面意思是「像爬樓梯一樣逐步上升」，職場中引申為「將問題呈報給更高層級處理」或「情況惡化、升級」。",
+      "core_meaning": "升高；上呈（問題）；惡化",
       "collocations": [
-        "collocation A",
-        "collocation B",
-        "collocation C"
+        "escalate an issue",
+        "escalate to management",
+        "tensions escalate"
       ],
       "example_sentences": [
-        "Example sentence one.",
-        "Example sentence two."
+        "If the client is not satisfied, please escalate the issue to the account manager.",
+        "The dispute between the two vendors escalated quickly and required legal intervention."
       ],
       "part5_questions": [
         {
-          "question": "Mock Q0",
+          "question": "Customer service representatives are trained to ______ complex complaints to a senior manager.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "escalate",
+            "escalation",
+            "escalated",
+            "escalating"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "trained to 後須接動詞原形 escalate（呈報）。"
         },
         {
-          "question": "Mock Q1",
+          "question": "The situation began to ______ after the shipment was delayed for the third time.",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "escalate",
+            "escalation",
+            "escalated",
+            "escalating"
           ],
           "correct_index": 0,
-          "explanation": "[mock]"
+          "explanation": "began to 後須接動詞原形 escalate。"
         }
       ]
     }

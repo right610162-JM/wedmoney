@@ -5,124 +5,124 @@
   "vocab_items": [],
   "grammar_items": [
     {
-      "question": "Mock grammar question 0",
+      "question": "The annual budget meeting has been rescheduled ______ next Wednesday.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "to",
+        "at",
+        "in",
+        "on"
       ],
       "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "key_reasoning": "reschedule something to + 時間 為固定搭配，表示「改期至……」。"
     },
     {
-      "question": "Mock grammar question 1",
+      "question": "Not only did the team meet the deadline, but they also ______ under budget.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "finish",
+        "finished",
+        "finishing",
+        "to finish"
       ],
-      "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "correct_index": 1,
+      "key_reasoning": "not only...but also 連接兩個對等動詞子句，前句用過去式 did meet，後句亦須用過去式 finished 保持時態一致。"
     },
     {
-      "question": "Mock grammar question 2",
+      "question": "The consultant recommended that the company ______ its marketing budget for the next fiscal year.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "increases",
+        "increase",
+        "increased",
+        "increasing"
       ],
-      "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "correct_index": 1,
+      "key_reasoning": "recommend that 子句須用假設語氣（subjunctive），動詞用原形 increase，不論主詞為何。"
     },
     {
-      "question": "Mock grammar question 3",
+      "question": "The new employee handbook is much more detailed ______ the previous version.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "than",
+        "that",
+        "then",
+        "as"
       ],
       "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "key_reasoning": "比較級 more detailed 後須搭配 than，而非同音字 then。"
     },
     {
-      "question": "Mock grammar question 4",
+      "question": "The survey results indicate that customers are ______ satisfied with the updated app interface.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "increase",
+        "increasing",
+        "increasingly",
+        "increased"
       ],
-      "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "correct_index": 2,
+      "key_reasoning": "空格修飾形容詞 satisfied，須用副詞 increasingly（越來越）。"
     },
     {
-      "question": "Mock grammar question 5",
+      "question": "The contract will not take effect ______ both parties have signed it.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "unless",
+        "if",
+        "when",
+        "although"
       ],
       "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "key_reasoning": "unless 表示「除非」，符合語意「除非雙方都簽署，否則合約不會生效」。"
     },
     {
-      "question": "Mock grammar question 6",
+      "question": "The company's revenue has grown steadily ______ the past five years.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "during",
+        "for",
+        "since",
+        "while"
       ],
-      "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "correct_index": 1,
+      "key_reasoning": "for + 一段時間（the past five years）表示「持續……的時間」，須搭配現在完成式 has grown。"
     },
     {
-      "question": "Mock grammar question 7",
+      "question": "The IT department is currently ______ a system upgrade to improve network security.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "undergo",
+        "undergoing",
+        "undergone",
+        "undergoes"
       ],
-      "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "correct_index": 1,
+      "key_reasoning": "is currently ___ 須用現在進行式，動詞須加 -ing，故用 undergoing。"
     },
     {
-      "question": "Mock grammar question 8",
+      "question": "Employees are strongly ______ to complete the annual compliance training by the end of the month.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "encourage",
+        "encouraging",
+        "encouraged",
+        "encouragement"
       ],
-      "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "correct_index": 2,
+      "key_reasoning": "are strongly ___ to V 為被動語態，須用過去分詞 encouraged。"
     },
     {
-      "question": "Mock grammar question 9",
+      "question": "The new pricing model was designed to be ______ competitive than that of other providers in the market.",
       "passage_context": "",
       "options": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "more",
+        "most",
+        "much",
+        "very"
       ],
       "correct_index": 0,
-      "key_reasoning": "[mock] 判定關鍵詞"
+      "key_reasoning": "than 前須搭配比較級 more competitive，而非最高級 most 或程度副詞 much/very。"
     }
   ],
   "reading_passage": null,
